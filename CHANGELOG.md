@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Correct agent guidance for semantic radii, host-owned themes and typography, vendored source audits, and embedded display modes; identify terminal captures as historical. Thanks @TheAngryPit.
+
 - Refresh Lucide to 1.73.0 and eligible preview build dependencies while preserving the 48-hour dependency maturity policy. Thanks @dependabot! #125
 
 - Refresh libterminal to 0.4.0, Lucide to 1.72.0, Tailwind to 4.3.5, Vite to 8.3.8, and CodeQL to 4.39.3; preserve alert icons across module renames and declare the Ghostty browser peer while retaining the 48-hour dependency policy. Thanks @dependabot! #121 #123
