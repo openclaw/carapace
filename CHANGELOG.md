@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Refresh Lucide, Vite, and CodeQL within the 48-hour dependency maturity window. Thanks @dependabot.
+
 - Correct agent guidance for semantic radii, host-owned themes and typography, vendored source audits, and embedded display modes; identify terminal captures as historical. Thanks @TheAngryPit.
 
 - Refresh Lucide to 1.73.0 and eligible preview build dependencies while preserving the 48-hour dependency maturity policy. Thanks @dependabot! #125
