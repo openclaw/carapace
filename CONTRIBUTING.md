@@ -42,6 +42,8 @@ release archives by hand.
 ## Pull Requests
 
 - Keep one logical change per pull request.
+- **MUST:** Keep **Allow edits from maintainers** enabled for this PR so maintainers
+  can help update the branch when needed.
 - Use a conventional title such as `fix(tokens): preserve muted text contrast`.
 - Explain the problem, the chosen solution, and affected consumers.
 - Add or update tests for token, stylesheet, package, or skill contract changes.
