@@ -79,7 +79,9 @@ adapter recognize root-level resolved mode. This does not select a Carapace
 palette: `themes.css` retains its existing selectors, and hosts with their own
 palettes keep their semantic token bridge and omit `themes/product.css`.
 The existing ClawHub family and system-preference selectors remain supported.
-Nested `data-theme-resolved` attributes do not select the product adapter.
+A nested `data-theme-resolved` attribute on its own does not select this new
+root-only path. The legacy ClawHub family-scoped selector remains supported,
+including its existing nested scope.
 
 ## Semantic radii
 
