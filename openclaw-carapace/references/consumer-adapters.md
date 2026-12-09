@@ -10,8 +10,9 @@ Use the complete contract when the global reset is desired:
 
 For a controlled migration, import `tokens.css`, `themes.css`, and
 `typography.css`, then `components.css`. Retain consumer-specific layout CSS.
-Theme switching remains application-owned. The canonical public-site selector is
-`html[data-theme="light"|"dark"]`.
+Theme switching remains application-owned. Existing public sites use `html[data-theme="light"|"dark"]`; new integrations
+should also expose `html[data-theme-resolved="light"|"dark"]`. This is an
+additive root-level mode signal, not a requirement to migrate existing sites.
 
 Product applications may additionally import the opt-in candidate layers.
 Include `themes/product.css` only when adopting its transitional theme; hosts
@@ -62,8 +63,10 @@ or dark, and `data-theme-resolved` mirrors that resolved mode. It also sets
 `data-theme-mode` can instead be `system`. Read the host's theme writer and
 selectors; do not interpret these attributes interchangeably or assume that
 `[data-theme="light"]` covers every light family. Control UI's bridge selects
-`[data-theme-resolved="light"]` as well. This documents the existing host
-contract; it does not widen the package's selectors.
+`[data-theme-resolved="light"]` as well. Shared component rules and the opt-in product adapter recognize root-level
+resolved mode. Palette rules in `themes.css` remain unchanged: hosts own their
+colors and should retain their bridge without importing the product adapter.
+Nested mode attributes do not opt into the product adapter.
 
 ## Native macOS
 

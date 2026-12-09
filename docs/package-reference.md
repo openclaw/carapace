@@ -43,6 +43,22 @@ Application and agent styles compose the shared Carapace controls but do not own
 
 Preview-only Lab work is not exported or included in packed releases.
 
+## Host-owned theme attributes
+
+New integrations should expose the resolved mode on the document root as
+`html[data-theme-resolved="light"|"dark"]`. Existing `html[data-theme="light"|"dark"]`
+consumers remain supported; the new attribute is additive, not a migration requirement.
+`data-theme` may name a host palette (for example `tide-light`), while
+`data-theme-mode` may represent either a user preference or a resolved mode.
+Do not infer one from the other.
+
+Shared mode-dependent component rules and the opt-in `themes/product.css`
+adapter recognize root-level resolved mode. This does not select a Carapace
+palette: `themes.css` retains its existing selectors, and hosts with their own
+palettes keep their semantic token bridge and omit `themes/product.css`.
+The existing ClawHub family and system-preference selectors remain supported.
+Nested `data-theme-resolved` attributes do not select the product adapter.
+
 ## Semantic radii
 
 OpenClaw surfaces and controls use the Kumo-aligned semantic roles:
