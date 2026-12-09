@@ -1,0 +1,11 @@
+{
+  "classFamilies": [
+    "oc-overlay", "oc-popover", "oc-dialog", "oc-modal-dialog",
+    "oc-icon-button", "oc-radio-field", "oc-tabs", "oc-tab",
+    "oc-sheet", "oc-mobile-panel", "oc-sensitive-input",
+    "oc-menu-item", "oc-menu-heading", "oc-menu-trigger"
+  ],
+  "exactClasses": ["oc-menu"],
+  "keyframes": ["oc-overlay-enter", "oc-overlay-exit", "oc-sheet-in"],
+  "customPropertyPattern": "^--oc-(terminal|browser|link-reader|assistant|desktop)-reserve-(right|bottom)$"
+}
