@@ -66,7 +66,8 @@ selectors; do not interpret these attributes interchangeably or assume that
 `[data-theme-resolved="light"]` as well. Shared component rules and the opt-in product adapter recognize root-level
 resolved mode. Palette rules in `themes.css` remain unchanged: hosts own their
 colors and should retain their bridge without importing the product adapter.
-Nested mode attributes do not opt into the product adapter.
+A nested resolved-mode attribute on its own does not select the new root-only
+path; the legacy ClawHub family-scoped selector retains its existing scope.
 
 ## Component ownership
 
