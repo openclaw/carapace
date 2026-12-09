@@ -68,6 +68,16 @@ resolved mode. Palette rules in `themes.css` remain unchanged: hosts own their
 colors and should retain their bridge without importing the product adapter.
 Nested mode attributes do not opt into the product adapter.
 
+## Component ownership
+
+Overlays, menus, dialogs, sheets, tabs, icon buttons, radio fields, and Sensitive
+Input remain host-owned where their `oc-` names overlap the Lab. Neither the
+Lab nor a single consumer defines canonical anatomy. Do not copy or promote
+these styles into distributed CSS until two shipping consumers agree on the
+interface and behavior. See the [ownership table](../../docs/package-reference.md#consumer-owned-component-names)
+and `contracts/consumer-owned.json`. In particular, preserve each host's
+Sensitive Input composition and security behavior during a CSS migration.
+
 ## Native macOS
 
 Map the shared application anatomy to SwiftUI and AppKit instead of importing

@@ -43,6 +43,28 @@ Application and agent styles compose the shared Carapace controls but do not own
 
 Preview-only Lab work is not exported or included in packed releases.
 
+## Consumer-owned component names
+
+The following interfaces remain consumer-owned until at least two shipping
+consumers agree on their anatomy and behavior. Their presence in the Lab is
+experimental, not a promise to export that interface.
+
+| Family | Ownership decision |
+| --- | --- |
+| `.oc-overlay`, `.oc-menu`, `.oc-menu-item`, `.oc-menu-heading`, `.oc-menu-trigger`, `.oc-popover` | Host overlay/menu behavior and anatomy; do not promote the Lab equivalent under these names. |
+| `.oc-dialog`, `.oc-modal-dialog`, `.oc-sheet`, `.oc-mobile-panel` | Host dialog, sheet, and mobile navigation behavior and anatomy. |
+| `.oc-icon-button`, `.oc-radio-field`, `.oc-tabs`, `.oc-tab` | Host controls and navigation; no shared anatomy is selected. |
+| `.oc-sensitive-input` | Host-owned. Neither the Lab's `.oc-input` composition nor Control UI's bare `> input` with `--field-*` tokens is canonical. |
+| `oc-overlay-enter`, `oc-overlay-exit`, `oc-sheet-in` keyframes | Host-owned animation names. |
+| `--oc-{terminal,browser,link-reader,assistant,desktop}-reserve-{right,bottom}` | Host-owned layout reservations. |
+
+`contracts/consumer-owned.json` records this boundary; `bun run check` rejects
+these names and family descendants in distributed CSS, including candidate
+entry points. `.oc-menu-panel` is an existing, distinct application component,
+not the reserved `.oc-menu` interface. Preview-only Lab specimens remain local.
+A future promotion must establish two shipping consumers, agree on an interface,
+and deliberately update this ownership registry and documentation together.
+
 ## Host-owned theme attributes
 
 New integrations should expose the resolved mode on the document root as
