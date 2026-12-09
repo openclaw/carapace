@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Refresh Lucide, Vite, and CodeQL while retaining Linux libc filters and the 48-hour dependency maturity policy. Thanks @dependabot (#140, #141).
+
 - Clarify host ownership of geometry, selection, and motion adaptations while preserving shared defaults and requiring evidence for new roles. Thanks @TheAngryPit (#136).
 
 - Document consumer ownership of overlapping component families and guard distributed CSS against accidental Lab promotion. Thanks @TheAngryPit (#135).
