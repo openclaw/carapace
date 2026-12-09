@@ -78,6 +78,16 @@ interface and behavior. See the [ownership table](../../docs/package-reference.m
 and `contracts/consumer-owned.json`. In particular, preserve each host's
 Sensitive Input composition and security behavior during a CSS migration.
 
+## Host token adaptations
+
+Keep Carapace's shared radius and motion defaults when starting a new surface.
+For an existing host, retain its geometry, corner-shape, selected-state tokens,
+and motion bridge unless deliberately migrating that product's design.
+Hover and persistent selection are different states; do not infer shared
+selection roles from a hover fallback. New shared roles require independent
+consumer evidence and theme coverage. The [token ownership contract](../../docs/package-reference.md#host-geometry-selection-and-motion)
+records the Control UI decisions and the unchanged Carapace defaults.
+
 ## Native macOS
 
 Map the shared application anatomy to SwiftUI and AppKit instead of importing
