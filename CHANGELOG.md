@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Support root-level resolved light mode in the opt-in product adapter and document host-owned palette boundaries while preserving legacy selectors. Thanks @TheAngryPit (#134).
+
 - Refresh Lucide, Vite, and CodeQL within the 48-hour dependency maturity window. Thanks @dependabot.
 
 - Correct agent guidance for semantic radii, host-owned themes and typography, vendored source audits, and embedded display modes; identify terminal captures as historical. Thanks @TheAngryPit.

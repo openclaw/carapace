@@ -37,6 +37,24 @@ html[data-theme="light"],
   --oc-diff-removed-strong: #dc2626;
 }
 
+/* Resolved mode is shared; importing this adapter remains an explicit opt-in. */
+html[data-theme-resolved="light"] {
+  --oc-status-success-bg: rgb(34 197 94 / 0.1);
+  --oc-status-success-fg: #146c37;
+  --oc-status-warning-bg: rgb(245 158 11 / 0.1);
+  --oc-status-warning-fg: #8f5100;
+  --oc-status-error-bg: rgb(239 68 68 / 0.1);
+  --oc-status-error-fg: #b91c1c;
+  --oc-status-info-bg: rgb(37 99 235 / 0.1);
+  --oc-status-info-fg: #1d4ed8;
+
+  --oc-diff-added: #16a34a;
+  --oc-diff-added-strong: #15803d;
+  --oc-diff-removed: #e57373;
+  --oc-diff-removed-strong: #dc2626;
+}
+
+
 @media (prefers-color-scheme: light) {
   [data-theme-family="claw"][data-theme-mode="system"] {
     --oc-status-success-bg: rgb(34 197 94 / 0.1);
