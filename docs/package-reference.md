@@ -93,6 +93,29 @@ OpenClaw surfaces and controls use the Kumo-aligned semantic roles:
 
 Use these semantic roles instead of choosing from the raw radius scale. Reserve `--oc-radius-round` for circular avatars, status dots, and similar indicators.
 
+## Host geometry, selection, and motion
+
+Carapace's semantic defaults remain the shared starting point. A host may map
+those roles onto its own design system; a different value in a vendored bridge
+is not by itself a shared-contract defect.
+
+| Concern | Shared contract and host boundary |
+| --- | --- |
+| Radius and corner geometry | Keep surface/control/inset defaults at 8/8/4px. Control UI's 6/10/14/20px tiers, menu/tooltip radii, `corner-shape`, and opt-in scale are host-owned. No shared corner-shape role is introduced. |
+| Selected surfaces | Keep existing interactive and hover roles and component behavior. A persistent selected surface is semantically distinct from hover, but the proposed `--oc-surface-selected` and `--oc-surface-selected-hover` roles are not shared contract yet. Hosts may define and use their own selected-state tokens; neither the current hover fallback nor one host's values establish universal selection semantics. |
+| Motion | Keep `--oc-duration-fast: 160ms`, `--oc-duration-ui: 200ms`, and `--oc-ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. Control UI's 100/180/300ms timings and easing belong to its host bridge, subject to its reduced-motion behavior. |
+
+An additive role needs an independently demonstrated shared purpose, defined
+states, and theme coverage before promotion. Gather evidence from at least two
+shipping consumers instead of copying one consumer's current values. Keep
+per-file provenance and adaptations when refreshing vendored CSS.
+
+The theme-attribute decision is recorded [above](#host-owned-theme-attributes);
+component-name and Sensitive Input ownership is recorded in the
+[ownership table](#consumer-owned-component-names). These decisions cover each
+item in the Control UI drift tracker without making that host the default
+palette, component anatomy, geometry, or motion system for other consumers.
+
 ## Asset policy
 
 Font binaries, logos, mascot artwork, and site-specific media are not part of the package. Consumers load licensed assets locally.

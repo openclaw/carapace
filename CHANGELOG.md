@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Clarify host ownership of geometry, selection, and motion adaptations while preserving shared defaults and requiring evidence for new roles. Thanks @TheAngryPit (#136).
+
 - Document consumer ownership of overlapping component families and guard distributed CSS against accidental Lab promotion. Thanks @TheAngryPit (#135).
 
 - Support root-level resolved light mode in the opt-in product adapter and document host-owned palette boundaries while preserving legacy selectors. Thanks @TheAngryPit (#134).
