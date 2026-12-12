@@ -39,6 +39,10 @@ bun run pack:check
 Do not replace Bun, regenerate `bun.lock` with another package manager, or edit
 release archives by hand.
 
+After refreshing dependencies, preserve the Linux `libc` selectors in `bun.lock`
+for GNU and musl Rolldown bindings. Bun may omit them when regenerating entries;
+the dependency-lock test prevents installing incompatible variants together.
+
 ## Pull Requests
 
 - Keep one logical change per pull request.
