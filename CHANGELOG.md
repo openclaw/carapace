@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Update Lucide to 1.89.0 and Vite to 8.4.2, preserving Linux libc filters and adding a regression check for future lockfile refreshes. Thanks @dependabot (#147).
+
 - Refresh Lucide, Vite, and CodeQL while retaining Linux libc filters and the 48-hour dependency maturity policy. Thanks @dependabot (#140, #141).
 
 - Clarify host ownership of geometry, selection, and motion adaptations while preserving shared defaults and requiring evidence for new roles. Thanks @TheAngryPit (#136).
