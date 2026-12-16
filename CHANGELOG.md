@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Refresh Lucide to 1.91.0 while preserving the Linux Rolldown libc selectors. Thanks @dependabot (#148).
+
 - Update Lucide to 1.89.0 and Vite to 8.4.2, preserving Linux libc filters and adding a regression check for future lockfile refreshes. Thanks @dependabot (#147).
 
 - Refresh Lucide, Vite, and CodeQL while retaining Linux libc filters and the 48-hour dependency maturity policy. Thanks @dependabot (#140, #141).
