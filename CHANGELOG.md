@@ -6,38 +6,31 @@ user-facing arc per release.
 
 ## Unreleased
 
-- Keep the preview and theme switcher working when the browser blocks local storage or runs out of space.
+## 0.7.0 — 2026-12-21
 
-- Update the preview to Lucide 1.94.0 and pin Bun 1.5.0 for development and release builds. The minimum remains Bun 1.4.4.
-
-- Refresh Lucide to 1.91.0 while preserving the Linux Rolldown libc selectors. Thanks @dependabot (#148).
-
-- Update Lucide to 1.89.0 and Vite to 8.4.2, preserving Linux libc filters and adding a regression check for future lockfile refreshes. Thanks @dependabot (#147).
-
-- Refresh Lucide, Vite, and CodeQL while retaining Linux libc filters and the 48-hour dependency maturity policy. Thanks @dependabot (#140, #141).
-
-- Clarify host ownership of geometry, selection, and motion adaptations while preserving shared defaults and requiring evidence for new roles. Thanks @TheAngryPit (#136).
-
-- Document consumer ownership of overlapping component families and guard distributed CSS against accidental Lab promotion. Thanks @TheAngryPit (#135).
+**Highlights:** The product theme now follows the host’s resolved light mode, the preview works when storage is blocked, and Carapace tooling requires Bun 1.4.4 or later for TLS security fixes.
 
 - Support root-level resolved light mode in the opt-in product adapter and document host-owned palette boundaries while preserving legacy selectors. Thanks @TheAngryPit (#134).
-
-- Refresh Lucide, Vite, and CodeQL within the 48-hour dependency maturity window. Thanks @dependabot.
-
-- Correct agent guidance for semantic radii, host-owned themes and typography, vendored source audits, and embedded display modes; identify terminal captures as historical. Thanks @TheAngryPit.
-
-- Refresh Lucide to 1.73.0 and eligible preview build dependencies while preserving the 48-hour dependency maturity policy. Thanks @dependabot! #125
-
-- Refresh libterminal to 0.4.0, Lucide to 1.72.0, Tailwind to 4.3.5, Vite to 8.3.8, and CodeQL to 4.39.3; preserve alert icons across module renames and declare the Ghostty browser peer while retaining the 48-hour dependency policy. Thanks @dependabot! #121 #123
-
-- Refresh Lucide to 1.67.0, Tailwind to 4.3.4, and CodeQL to 4.39.2 within the dependency maturity policy. Thanks @dependabot! #118 #119
-
-- Update Lucide preview icons to 1.66.0, preserve the Bold icon through its renamed module, and remove the expired libterminal maturity exception while retaining the 48-hour dependency policy. Thanks @dependabot! #115
-
-- Keep full weekly CodeQL analysis without duplicate main-push scans, isolate scheduled and manual runs, and analyze PRs when marked ready for review.
-
+- Keep the preview and theme switcher working when the browser blocks local storage or runs out of space.
+- Require Bun 1.4.4 or later for the TLS certificate revocation fix in development and CI. Thanks @joshavant (#109).
+- Update the preview to Lucide 1.94.0 and pin Bun 1.5.0 for development and release builds. The minimum remains Bun 1.4.4.
 - Update terminal previews to libterminal 0.3.11 for startup cancellation and streaming performance fixes.
+- Add a reference kit for OpenClaw and OpenClaw Foundation logos with SVG and PNG downloads. Thanks @vyctorbrzezowski and @hannesrudolph (#110, #111).
+- Correct agent guidance for semantic radii, host-owned themes and typography, vendored source audits, and embedded display modes; identify terminal captures as historical. Thanks @TheAngryPit.
+- Document consumer ownership of overlapping component families and guard distributed CSS against accidental Lab promotion. Thanks @TheAngryPit (#135).
+- Clarify host ownership of geometry, selection, and motion adaptations while preserving shared defaults and requiring evidence for new roles. Thanks @TheAngryPit (#136).
 
+### Earlier tooling updates in this release cycle
+
+- Refresh Lucide to 1.91.0 while preserving the Linux Rolldown libc selectors. Thanks @dependabot (#148).
+- Update Lucide to 1.89.0 and Vite to 8.4.2, preserving Linux libc filters and adding a regression check for future lockfile refreshes. Thanks @dependabot (#147).
+- Refresh Lucide, Vite, and CodeQL while retaining Linux libc filters and the 48-hour dependency maturity policy. Thanks @dependabot (#140, #141).
+- Refresh Lucide, Vite, and CodeQL within the 48-hour dependency maturity window. Thanks @dependabot.
+- Refresh Lucide to 1.73.0 and eligible preview build dependencies while preserving the 48-hour dependency maturity policy. Thanks @dependabot! #125
+- Refresh libterminal to 0.4.0, Lucide to 1.72.0, Tailwind to 4.3.5, Vite to 8.3.8, and CodeQL to 4.39.3; preserve alert icons across module renames and declare the Ghostty browser peer while retaining the 48-hour dependency policy. Thanks @dependabot! #121 #123
+- Refresh Lucide to 1.67.0, Tailwind to 4.3.4, and CodeQL to 4.39.2 within the dependency maturity policy. Thanks @dependabot! #118 #119
+- Update Lucide preview icons to 1.66.0, preserve the Bold icon through its renamed module, and remove the expired libterminal maturity exception while retaining the 48-hour dependency policy. Thanks @dependabot! #115
+- Keep full weekly CodeQL analysis without duplicate main-push scans, isolate scheduled and manual runs, and analyze PRs when marked ready for review.
 - Update preview icons to Lucide 1.61.0, Vite to 8.3.5, and paired CodeQL actions to 4.39.1 while preserving Bun 1.3.0 compatibility and the 48-hour dependency maturity window. Thanks @dependabot[bot].
 
 ## 0.6.3 — 2026-10-20
