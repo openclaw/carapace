@@ -21,7 +21,7 @@ Carapace is the shared visual foundation for OpenClaw public sites and products.
 Carapace is distributed through immutable GitHub release tags, not npm. Install the current release with Bun:
 
 ```bash
-bun add "git+https://github.com/openclaw/carapace.git#v0.6.3"
+bun add "git+https://github.com/openclaw/carapace.git#v0.7.0"
 ```
 
 The package is public, but its `private` manifest field prevents accidental npm publication. Use the [latest release](https://github.com/openclaw/carapace/releases/latest) when updating the pinned tag.
