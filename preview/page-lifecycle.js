@@ -559,7 +559,6 @@ function renderPageIcons(root, view) {
 export function mountPage(
   root,
   {
-    pageId = root?.ownerDocument?.body?.dataset.previewPage,
     resolvedTheme = root?.ownerDocument?.documentElement?.dataset.theme,
     showFeedback,
   } = {},
@@ -591,37 +590,31 @@ export function mountPage(
   const feedback = createFeedbackReporter(document, view);
   const reportFeedback = showFeedback || feedback.show;
   const stopCopy = bindCopyActions(root, reportFeedback);
-  let active = true;
-  let stopTerminalReplays = () => {};
+  const page = new AbortController();
   if (root.querySelector("[data-terminal-replay]")) {
     void import("./terminal-replay.js").then(({ bindTerminalReplays }) => {
-      if (!active || root.isConnected === false) return;
-      stopTerminalReplays = bindTerminalReplays(root);
+      if (!page.signal.aborted && root.isConnected !== false) bindTerminalReplays(root, page.signal);
     });
   }
-  let stopTerminalLive = () => {};
   if (root.querySelector("[data-terminal-live]")) {
     void import("./terminal-live.js").then(({ bindTerminalLive }) => {
-      if (!active || root.isConnected === false) return;
-      stopTerminalLive = bindTerminalLive(root);
+      if (!page.signal.aborted && root.isConnected !== false) bindTerminalLive(root, page.signal);
     });
   }
 
   return {
     cleanup() {
-      if (!active) return;
-      active = false;
+      if (page.signal.aborted) return;
+      page.abort();
       tokenCatalog.cleanup();
       stopPageInteractions();
-      stopTerminalReplays();
-      stopTerminalLive();
       stopIcons();
       stopObservingSections();
       stopCopy();
       feedback.cleanup();
     },
     refreshTheme(nextTheme) {
-      if (!active) return;
+      if (page.signal.aborted) return;
       tokenCatalog.refreshTheme(nextTheme);
     },
   };

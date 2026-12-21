@@ -97,7 +97,7 @@ export function collaborationTranscriptMarkup({
   const failed = state === "error";
   const visibleParticipants = collaborationParticipants.slice(0, 2);
   const messages = visibleParticipants
-    .map((participant, index) =>
+    .map((participant) =>
       attributedMessageMarkup({
         ...participant,
         listItem: true,

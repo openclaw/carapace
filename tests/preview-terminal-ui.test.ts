@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, test } from "bun:test";
+import { createGhosttyTerminal, type GhosttyRuntime } from "@openclaw/libterminal/browser";
 import { GHOSTTY_ASSET_PATHS, readGhosttyAsset } from "@openclaw/libterminal/node";
 import { getReferenceMaturity, referenceAreas } from "../preview/navigation.js";
 import { getReferenceContent } from "../preview/reference-content.js";
@@ -7,6 +8,7 @@ import { terminalUiFixtureManifest } from "../preview/terminal-fixtures/manifest
 import { terminalUiFixtures } from "../preview/terminal-fixtures/terminal-ui-fixtures.js";
 import { terminalTokens } from "../preview/terminal-tokens.js";
 import { createTerminalLiveWidget } from "../preview/terminal-live.js";
+import { previewTerminalOptions } from "../preview/terminal-runtime.js";
 import { getTerminalUiContent, terminalUiContentIds } from "../preview/terminal-ui.js";
 
 describe("Terminal UI reference", () => {
@@ -199,6 +201,36 @@ describe("Terminal UI reference", () => {
     expect(status).toContain('data-terminal-replay="setup-progress"');
   });
 
+  test("the page signal disposes both live and read-only terminals", async () => {
+    const page = new AbortController();
+    const host = { ownerDocument: { location: { href: "https://example.org/demo/" } } };
+    const closed: boolean[] = [];
+    const runtime = {
+      Terminal: class {
+        constructor(readonly options: { disableStdin: boolean }) {}
+        loadAddon() {}
+        open() {}
+        onData() {}
+        onResize() {}
+        resize() {}
+        dispose() { closed.push(this.options.disableStdin); }
+      },
+      FitAddon: class { dispose() {} },
+    } as unknown as GhosttyRuntime;
+    for (const readOnly of [false, true]) {
+      const options = previewTerminalOptions(host, {
+        columns: 80, rows: 10, readOnly, signal: page.signal,
+      });
+      expect(options.terminalOptions.scrollback).toBe(0);
+      expect(options.size).toEqual({ columns: 80, rows: 10 });
+      expect(options.runtimeOptions.wasmUrl).toBe("https://example.org/demo/vendor/ghostty-vt.wasm");
+      await createGhosttyTerminal({ ...options, runtime });
+    }
+    expect(closed).toEqual([]);
+    page.abort();
+    expect(closed).toEqual([false, true]);
+  });
+
   test("uses libterminal and Ghostty as the sole terminal rendering path", async () => {
     const replay = await readFile("preview/terminal-replay.js", "utf8");
     const terminalUi = await readFile("preview/terminal-ui.js", "utf8");
@@ -207,7 +239,6 @@ describe("Terminal UI reference", () => {
     expect(replay).toContain('from "@openclaw/libterminal/browser"');
     expect(replay).toContain("createGhosttyTerminal");
     expect(replay).toContain("terminalUiFixtures");
-    expect(replay).toContain("scrollback: 0");
     expect(replay).not.toContain("fitTerminalToViewport");
     expect(replay).not.toContain("ResizeObserver");
     expect(terminalUi).toContain("inert");

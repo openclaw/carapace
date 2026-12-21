@@ -1,7 +1,6 @@
 import { createGhosttyTerminal } from "@openclaw/libterminal/browser";
-import { resolvePreviewSiteRoot } from "./router.js";
 import { terminalUiFixtures } from "./terminal-fixtures/terminal-ui-fixtures.js";
-import { terminalFontFamily, terminalTheme } from "./terminal-theme.js";
+import { previewTerminalOptions } from "./terminal-runtime.js";
 
 function decodeBase64(value) {
   const binary = globalThis.atob(value);
@@ -11,33 +10,32 @@ function decodeBase64(value) {
 async function mountTerminalReplay(host, fixture, signal) {
   host.dataset.terminalReplayState = "loading";
   try {
-    const siteRoot = resolvePreviewSiteRoot(host.ownerDocument.location.href);
-    const controller = await createGhosttyTerminal({
-      parent: host,
-      runtimeOptions: { wasmUrl: new URL("vendor/ghostty-vt.wasm", siteRoot).href },
-      terminalOptions: {
-        cursorBlink: false,
-        cursorStyle: "block",
-        fontFamily: terminalFontFamily(host),
-        fontSize: 20,
-        scrollback: 0,
-        theme: terminalTheme(host),
-      },
-      size: { columns: fixture.columns, rows: fixture.rows },
-      autoFit: false,
-      readOnly: true,
-      signal,
-    });
+    const { columns, rows } = fixture;
+    const controller = await createGhosttyTerminal(
+      previewTerminalOptions(host, { columns, rows, readOnly: true, signal }),
+    );
+    if (signal.aborted) return;
     controller.write(decodeBase64(fixture.data));
     host.dataset.terminalReplayState = "ready";
-    return controller;
+    const button = host.closest(".terminal-runtime-capture")?.querySelector("[data-terminal-replay-again]");
+    if (!button) return;
+    let playing = false;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      if (playing) return;
+      playing = true;
+      try {
+        await animateReplay(controller, fixture, signal);
+      } finally {
+        playing = false;
+      }
+    }, { signal });
   } catch (error) {
-    if (signal.aborted) return undefined;
+    if (signal.aborted) return;
     host.dataset.terminalReplayState = "error";
     const fallback = host.parentElement?.querySelector("[data-terminal-replay-error]");
     if (fallback) fallback.hidden = false;
     console.error("Failed to render terminal capture", error);
-    return undefined;
   }
 }
 
@@ -54,42 +52,13 @@ async function animateReplay(controller, fixture, signal) {
   }
 }
 
-export function bindTerminalReplays(root = globalThis.document) {
-  const abortController = new AbortController();
-  const controllers = new Set();
-  const hosts = [...root.querySelectorAll("[data-terminal-replay]")];
-
-  for (const host of hosts) {
+export function bindTerminalReplays(root, signal) {
+  for (const host of root.querySelectorAll("[data-terminal-replay]")) {
     const fixture = terminalUiFixtures[host.dataset.terminalReplay];
     if (!fixture) {
       host.dataset.terminalReplayState = "error";
       continue;
     }
-    void mountTerminalReplay(host, fixture, abortController.signal).then((controller) => {
-      if (!controller) return;
-      if (abortController.signal.aborted) {
-        controller.dispose();
-        return;
-      }
-      controllers.add(controller);
-      const button = host.closest(".terminal-runtime-capture")?.querySelector("[data-terminal-replay-again]");
-      if (button) {
-        let playing = false;
-        button.hidden = false;
-        button.addEventListener("click", () => {
-          if (playing) return;
-          playing = true;
-          void animateReplay(controller, fixture, abortController.signal).finally(() => {
-            playing = false;
-          });
-        });
-      }
-    });
+    void mountTerminalReplay(host, fixture, signal);
   }
-
-  return () => {
-    abortController.abort();
-    for (const controller of controllers) controller.dispose();
-    controllers.clear();
-  };
 }
