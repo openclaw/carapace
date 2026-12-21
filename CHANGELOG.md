@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Keep the preview and theme switcher working when the browser blocks local storage or runs out of space.
+
 - Update the preview to Lucide 1.94.0 and pin Bun 1.5.0 for development and release builds. The minimum remains Bun 1.4.4.
 
 - Refresh Lucide to 1.91.0 while preserving the Linux Rolldown libc selectors. Thanks @dependabot (#148).

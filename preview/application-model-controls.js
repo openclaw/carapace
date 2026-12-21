@@ -1,12 +1,5 @@
+import { escapeAttribute } from "./markup.js";
 import { agentIcon } from "./agent-icons.js";
-
-export function escapeAttribute(value = "") {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
 
 export const applicationModels = [
   {
@@ -51,7 +44,7 @@ export const applicationModels = [
   },
 ];
 
-export const applicationModelProviders = [
+const applicationModelProviders = [
   { id: "recent", label: "Recent", icon: "history" },
   { id: "openai", label: "OpenAI" },
   { id: "anthropic", label: "Anthropic" },
@@ -67,8 +60,8 @@ export const applicationReasoningStops = [
   { value: "xhigh", label: "Extra high" },
 ];
 
-export const defaultApplicationModel = applicationModels[0].value;
-export const defaultReasoningLevel = "high";
+const defaultApplicationModel = applicationModels[0].value;
+const defaultReasoningLevel = "high";
 
 function modelSearchText(entry) {
   return `${entry.label} ${entry.provider}`.toLowerCase();
@@ -76,7 +69,7 @@ function modelSearchText(entry) {
 
 // Single source for menu filtering: the static markup and the live binder
 // must agree, so both call this predicate instead of re-deriving it.
-export function modelMatchesFilter(entry, { provider, query, selectedValue }) {
+function modelMatchesFilter(entry, { provider, query, selectedValue }) {
   const matchesProvider =
     provider === "recent"
       ? entry.recentlyUsed || entry.value === selectedValue

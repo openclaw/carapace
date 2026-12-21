@@ -1,3 +1,4 @@
+import { codeBlock, guidanceList } from "./markup.js";
 import { exampleDialogAttribute } from "./interaction.js";
 import { agentReferenceContentIds, getAgentReferenceContent } from "./agent-components.js";
 import {
@@ -7,9 +8,8 @@ import {
   settingsApplicationMarkup,
   workspaceApplicationMarkup,
 } from "./application-screens.js";
-import { avatarFixturePeople } from "./avatar-fixtures.js";
+import { avatarFixturePeople, avatarFixtureUrl } from "./avatar-fixtures.js";
 import {
-  avatarFixtureUrl,
   avatarWorkbenchExamples,
   buttonWorkbenchExamples,
   formatComponentWorkbenchCode,
@@ -22,7 +22,7 @@ import {
   meterWorkbenchMarkup,
   providerLogoWorkbenchMarkup,
   sidebarWorkbenchMarkup,
-} from "./component-workbench-config.js";
+} from "./component-workbench-markup.js";
 import { renderComponentWorkbench } from "./component-workbench.js";
 import { icon } from "./icons.js";
 import { getReferenceMaturity } from "./navigation.js";
@@ -34,24 +34,12 @@ const pairQrUrl = new URL("./assets/pair-qr.svg", import.meta.url).href;
 const homeArtworkUrl = new URL("./assets/carapace-home-artwork.avif", import.meta.url).href;
 const brandFaviconUrl = new URL("./assets/openclaw-favicon.svg", import.meta.url).href;
 
-function escapeHtml(value) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-function codeBlock(code, language = "css") {
-  return `<div class="code-block"><div class="code-block-header"><span>${language}</span><button type="button" data-copy-code>Copy</button></div><pre><code>${escapeHtml(code)}</code></pre></div>`;
-}
-
 function pageIntro(eyebrow, title, lede) {
   return `<header class="reference-intro"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${lede}</p></header>`;
 }
 
 function tokenSection(groups = "") {
   return `<section class="token-reference" aria-labelledby="token-reference-title"><div class="section-heading"><div><p class="eyebrow">Token reference</p><h2 id="token-reference-title">Canonical variables</h2></div><p data-token-summary aria-live="polite"><span data-token-count></span> tokens</p></div><div class="token-reference-layout"><aside class="token-index"><p>Tokens</p><nav data-token-group-nav aria-label="Token groups"></nav></aside><div class="token-catalog" data-token-grid${groups ? ` data-token-groups="${groups}"` : ""}></div></div></section>`;
-}
-
-function guidanceList(items) {
-  return `<ul class="guidance-list">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
 }
 
 function avatarPreview() {

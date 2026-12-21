@@ -1,6 +1,6 @@
 import { homePage, referencePages } from "./navigation.js";
 
-export const previewHistoryKey = "carapacePreview";
+const previewHistoryKey = "carapacePreview";
 
 const previewPages = [homePage, ...referencePages];
 const previewPagesById = new Map(previewPages.map((page) => [page.id, page]));

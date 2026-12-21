@@ -3,7 +3,7 @@
 // artwork, pre-dither, ship as AVIF); this module keeps any such asset
 // on-brand at runtime via tone palettes and dither/pixelate/duotone passes.
 
-export const bannerShaders = ["none", "dither", "pixelate", "duotone"];
+const bannerShaders = ["none", "dither", "pixelate", "duotone"];
 
 // Four-step palettes, darkest first. Ember matches the shipped crab art;
 // the others recolor the same artwork into sibling brand moods.

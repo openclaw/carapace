@@ -1,3 +1,4 @@
+import { codeBlock, guidanceList } from "./markup.js";
 import { terminalUiFixtureManifest } from "./terminal-fixtures/manifest.js";
 import { terminalTokens } from "./terminal-tokens.js";
 
@@ -9,10 +10,6 @@ function pageIntro(title, lede) {
 
 function sectionIntro(id, eyebrow, title, copy = "") {
   return `<div class="section-heading"><div><p class="eyebrow">${eyebrow}</p><h2 id="${id}">${title}</h2></div>${copy ? `<p class="section-copy">${copy}</p>` : ""}</div>`;
-}
-
-function guidanceList(items) {
-  return `<ul class="guidance-list">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
 }
 
 function sourceLink(path, label, lines = "") {
@@ -53,17 +50,6 @@ function specimenSection(id, eyebrow, title, copy, fixtures) {
   return `<section data-section-kind="preview" aria-labelledby="${id}">${sectionIntro(id, eyebrow, title, copy)}<div class="terminal-capture-stack">${captures}</div></section>`;
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
-
-function codeBlock(code, language = "html") {
-  return `<div class="code-block"><div class="code-block-header"><span>${language}</span><button type="button" data-copy-code>Copy</button></div><pre><code>${escapeHtml(code)}</code></pre></div>`;
-}
-
 // Interactive simulation of the captured prompt: a real Ghostty terminal
 // wired to a client-side engine speaking the same glyph vocabulary. The
 // captures below each one remain the canonical runtime proof.
@@ -101,7 +87,7 @@ function markupSection(id, title, fixtureId) {
   });
   controller.write(Uint8Array.from(atob(fixture.data), (c) => c.charCodeAt(0)));
 </script>`;
-  return `<section data-section-kind="markup" aria-labelledby="${id}"><div class="section-heading"><div><p class="eyebrow">Markup</p><h2 id="${id}">${title}</h2></div></div>${codeBlock(snippet)}</section>`;
+  return `<section data-section-kind="markup" aria-labelledby="${id}"><div class="section-heading"><div><p class="eyebrow">Markup</p><h2 id="${id}">${title}</h2></div></div>${codeBlock(snippet, "html")}</section>`;
 }
 
 function overviewContent() {

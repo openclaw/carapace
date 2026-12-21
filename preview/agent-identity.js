@@ -1,14 +1,7 @@
+import { escapeAttribute } from "./markup.js";
 import { avatarFixtureUrl } from "./avatar-fixtures.js";
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-export const collaborationParticipants = [
+const collaborationParticipants = [
   { name: "Shelly", role: "Leader", message: "Pulling the specialist findings into one clear answer." },
   {
     name: "Barnacle",
@@ -37,23 +30,23 @@ export function agentAvatarMarkup(
   name,
   { size = "xs", activity = "", labelled = false, animated = false } = {},
 ) {
-  const safeName = escapeHtml(name);
+  const safeName = escapeAttribute(name);
   const intrinsicSize = avatarIntrinsicSizes[size] ?? 40;
-  const activityAttribute = activity ? ` data-state="${escapeHtml(activity)}"` : "";
+  const activityAttribute = activity ? ` data-state="${escapeAttribute(activity)}"` : "";
   /* Thinking is a motion state: the identity itself boils, not just the ring. */
   const boiling = animated || activity === "thinking";
   const accessibleName = labelled ? ` role="img" aria-label="${safeName}"` : "";
   return `<span class="oc-avatar oc-avatar-${size} oc-avatar-pixel"${activityAttribute}${accessibleName}><img class="oc-avatar-image" src="${avatarFixtureUrl(name, { animated: boiling })}" alt="" width="${intrinsicSize}" height="${intrinsicSize}" /></span>`;
 }
 
-export function agentAvatarStackMarkup(
+function agentAvatarStackMarkup(
   participants = collaborationParticipants,
   { state = "", labelled = true } = {},
 ) {
   const names = participants.map(({ name }) => name);
-  const stateAttribute = state ? ` data-state="${escapeHtml(state)}"` : "";
+  const stateAttribute = state ? ` data-state="${escapeAttribute(state)}"` : "";
   const accessibleName = labelled
-    ? ` role="img" aria-label="${escapeHtml(names.join(", "))}"`
+    ? ` role="img" aria-label="${escapeAttribute(names.join(", "))}"`
     : ' aria-hidden="true"';
   const avatars = participants
     .map(({ name }) => agentAvatarMarkup(name, { size: "xs", animated: state === "thinking" }))
@@ -72,15 +65,15 @@ export function attributedMessageMarkup({
   avatar = "",
 } = {}) {
   const roleMarkup = role
-    ? `<span class="oc-agent-message-role">${escapeHtml(role)}</span>`
+    ? `<span class="oc-agent-message-role">${escapeAttribute(role)}</span>`
     : "";
   const body =
     content ||
-    `<div class="oc-agent-message-bubble"><p>${escapeHtml(message)}</p></div>`;
+    `<div class="oc-agent-message-bubble"><p>${escapeAttribute(message)}</p></div>`;
   const roleAttribute = listItem ? ' role="listitem"' : "";
   const avatarMarkup = avatar || agentAvatarMarkup(name, { activity });
   const contentMarkup = `<div class="oc-agent-message-content">
-    <header class="oc-agent-message-author"><strong>${escapeHtml(name)}</strong>${roleMarkup}</header>
+    <header class="oc-agent-message-author"><strong>${escapeAttribute(name)}</strong>${roleMarkup}</header>
     ${body}
   </div>`;
   /* User turns mirror the layout: content first, avatar trailing on the right. */
@@ -90,7 +83,7 @@ export function attributedMessageMarkup({
   ${avatarMarkup}`
       : `${avatarMarkup}
   ${contentMarkup}`;
-  return `<article class="oc-agent-attributed-message" data-author="${escapeHtml(author)}"${roleAttribute}>
+  return `<article class="oc-agent-attributed-message" data-author="${escapeAttribute(author)}"${roleAttribute}>
   ${inner}
 </article>`;
 }
@@ -121,14 +114,14 @@ export function collaborationTranscriptMarkup({
     ? `<div class="oc-agent-error-message" role="alert"><strong>Collaboration stopped</strong><p>Retry the request or choose another model.</p></div>`
     : `<div class="oc-agent-collaboration-stream" role="list">${messages}</div>`;
 
-  return `<section class="oc-agent-collaboration" data-variant="transcript" data-state="${escapeHtml(state)}" aria-label="Multi-agent collaboration">
+  return `<section class="oc-agent-collaboration" data-variant="transcript" data-state="${escapeAttribute(state)}" aria-label="Multi-agent collaboration">
   <header class="oc-agent-collaboration-presence" role="status">
     ${agentAvatarStackMarkup(collaborationParticipants, { state: active ? "thinking" : "" })}
     <strong>${status}</strong>
     <span aria-hidden="true">·</span>
-    <time aria-hidden="true" data-collab-elapsed>${escapeHtml(elapsed)}</time>
+    <time aria-hidden="true" data-collab-elapsed>${escapeAttribute(elapsed)}</time>
   </header>
-  <p class="oc-agent-collaboration-summary">${escapeHtml(resolvedSummary)}</p>
+  <p class="oc-agent-collaboration-summary">${escapeAttribute(resolvedSummary)}</p>
   ${stream}
 </section>`;
 }

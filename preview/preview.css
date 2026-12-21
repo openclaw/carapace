@@ -17,7 +17,6 @@
   --preview-content: 1040px;
   --preview-rail-width: 248px;
   --preview-topbar-height: 64px;
-  --preview-canvas-header-height: 0px;
   --preview-shell-bg: var(--oc-bg-page);
   --preview-nav-surface: var(--oc-bg-surface);
 }
@@ -34,7 +33,7 @@ html[data-theme="light"] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(
-    var(--preview-topbar-height) + var(--preview-canvas-header-height) + 24px
+    var(--preview-topbar-height) + 24px
   );
 }
 
@@ -604,10 +603,6 @@ html[data-theme="light"] .brand-mark {
 .preview-main {
   min-width: 0;
   background: var(--preview-shell-bg);
-}
-
-.canvas-header {
-  display: none;
 }
 
 .preview-stage {
@@ -1446,7 +1441,7 @@ body[data-page-kind="home"] .preview-stage {
 .reference-page [id],
 .preview-stage > section[id] {
   scroll-margin-top: calc(
-    var(--preview-topbar-height) + var(--preview-canvas-header-height) + 24px
+    var(--preview-topbar-height) + 24px
   );
 }
 

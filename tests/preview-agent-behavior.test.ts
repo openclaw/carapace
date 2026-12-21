@@ -11,15 +11,15 @@ import {
 import {
   collaborationTranscriptMarkup,
 } from "../preview/agent-identity.js";
+import { bindInteractiveToolActions } from "../preview/component-workbench-config.js";
 import {
-  bindInteractiveToolActions,
   agentChatWorkbenchMarkup,
   messageListWorkbenchMarkup,
   toolWorkbenchMarkup,
   todoToolWorkbenchMarkup,
   planToolWorkbenchMarkup,
   questionToolWorkbenchMarkup,
-} from "../preview/component-workbench-config.js";
+} from "../preview/component-workbench-markup.js";
 
 describe("agent component behavior", () => {
   test("keeps collaboration facepile names separate from error status", () => {

@@ -1,4 +1,4 @@
-# Carapace 🦀 — one shell, many surfaces
+# Carapace
 
 [![CI](https://img.shields.io/github/actions/workflow/status/openclaw/carapace/ci.yml?branch=main&style=flat-square&label=ci)](https://github.com/openclaw/carapace/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/openclaw/carapace?style=flat-square)](https://github.com/openclaw/carapace/releases/latest)
@@ -15,8 +15,6 @@ Carapace is the shared visual foundation for OpenClaw public sites and products.
 ```html
 <button class="oc-action oc-action-primary" type="button">Continue</button>
 ```
-
-The package owns the visual contract; the consumer owns the product.
 
 ## Install
 

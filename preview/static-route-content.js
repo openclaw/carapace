@@ -33,7 +33,6 @@ function renderStaticRouteContent(route, siteRoot) {
   const main = parsed.querySelector("main.preview-main");
   if (!main) return null;
 
-  main.querySelector(".canvas-header")?.remove();
   for (const element of main.querySelectorAll("[href], [src]")) {
     if (element.hasAttribute("href")) {
       element.setAttribute("href", rewriteUrl(element.getAttribute("href"), pageUrl));

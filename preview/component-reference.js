@@ -2,8 +2,6 @@ import { avatarFixtureUrl, clawAvatarUrl } from "./avatar-fixtures.js";
 
 import { agentAvatarMarkup } from "./agent-identity.js";
 
-export { avatarFixtureUrl } from "./avatar-fixtures.js";
-
 function avatarExample(id, label, purpose, markup) {
   return {
     id,

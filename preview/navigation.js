@@ -5,9 +5,6 @@ export const homePage = {
   keywords: "home overview carapace visual contract",
 };
 
-// Kept for the preview shell while consumers migrate to the literal Home name.
-export const introductionPage = homePage;
-
 export const referenceAreas = [
   {
     id: "foundations",

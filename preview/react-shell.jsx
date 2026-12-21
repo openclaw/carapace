@@ -5,10 +5,16 @@ import { icon } from "./icons.js";
 import {
   compareReferenceLabels,
   getReferenceArea,
-  introductionPage,
+  homePage,
   referenceAreas,
 } from "./navigation.js";
 import { groupSearchResults, rankSearchEntries } from "./search.js";
+import {
+  getScrollFadeState,
+  readPreference,
+  resolveOpenSidebarAreas,
+  writePreference,
+} from "./shell-state.js";
 import { tokenDefinitions } from "./token-catalog.js";
 import { nextThemeMode, resolveThemeMode, themeModes } from "./theme.js";
 
@@ -57,28 +63,6 @@ function hrefFor(siteRoot, path = "") {
   return `${siteRoot || "./"}${path}`;
 }
 
-function readOpenAreas(currentAreaId) {
-  let ids = [];
-  try {
-    const parsed = JSON.parse(window.localStorage.getItem(sidebarStorageKey));
-    if (Array.isArray(parsed)) ids = parsed;
-  } catch {
-    // Storage is optional; disclosure state still works for this session.
-  }
-
-  const areas = new Set(ids);
-  if (currentAreaId) areas.add(currentAreaId);
-  return areas;
-}
-
-function persistOpenAreas(openAreas) {
-  try {
-    window.localStorage.setItem(sidebarStorageKey, JSON.stringify([...openAreas]));
-  } catch {
-    // Storage is optional; disclosure state still works for this session.
-  }
-}
-
 function shouldHandleNavigation(event) {
   return !(
     event.defaultPrevented ||
@@ -106,7 +90,7 @@ function useMobileNavigation() {
 function ThemeControl() {
   const [colorScheme] = useState(() => window.matchMedia("(prefers-color-scheme: dark)"));
   const [mode, setMode] = useState(() => {
-    const stored = window.localStorage.getItem("openclaw-preview-theme-mode");
+    const stored = readPreference(window, "openclaw-preview-theme-mode");
     if (themeModes.includes(stored)) return stored;
     return document.documentElement.dataset.theme === "light" ? "light" : "dark";
   });
@@ -121,8 +105,8 @@ function ThemeControl() {
   useEffect(() => {
     const resolved = resolveThemeMode(mode, prefersDark);
     document.documentElement.dataset.theme = resolved;
-    window.localStorage.setItem("openclaw-preview-theme-mode", mode);
-    window.localStorage.setItem("openclaw-preview-theme", resolved);
+    writePreference(window, "openclaw-preview-theme-mode", mode);
+    writePreference(window, "openclaw-preview-theme", resolved);
 
     let themeColor = document.querySelector('meta[name="theme-color"]');
     if (!themeColor) {
@@ -171,12 +155,11 @@ function GlobalSearch({ currentPageId, siteRoot, onNavigate }) {
   const entries = useMemo(
     () => [
       {
-        label: introductionPage.label,
+        label: homePage.label,
         detail: "Carapace",
         type: "Page",
-        href: hrefFor(siteRoot, introductionPage.path),
-        pageId: introductionPage.id,
-        keywords: introductionPage.keywords,
+        href: hrefFor(siteRoot, homePage.path),
+        keywords: homePage.keywords,
       },
       ...referenceAreas.flatMap((area) =>
         area.pages.map((page) => ({
@@ -184,7 +167,6 @@ function GlobalSearch({ currentPageId, siteRoot, onNavigate }) {
           detail: area.label,
           type: page.id.startsWith("primitive-") ? "Primitive" : "Page",
           href: hrefFor(siteRoot, page.path),
-          pageId: page.id,
           keywords: `${area.label} ${area.description} ${page.keywords || ""}`,
         })),
       ),
@@ -193,7 +175,6 @@ function GlobalSearch({ currentPageId, siteRoot, onNavigate }) {
         detail: "Canonical variable",
         type: "Token",
         href: `${hrefFor(siteRoot, "foundations/tokens/")}#token-${token.variable.slice(2)}`,
-        pageId: "foundation-tokens",
         keywords: token.group,
       })),
     ],
@@ -263,7 +244,7 @@ function GlobalSearch({ currentPageId, siteRoot, onNavigate }) {
     if (!onNavigate || !shouldHandleNavigation(event)) return;
     event.preventDefault();
     closeSearch(false);
-    onNavigate(entry.href, { pageId: entry.pageId });
+    onNavigate(entry.href);
   };
 
   const handleInputKeyDown = (event) => {
@@ -425,7 +406,7 @@ function SidebarLink({ currentPageId, href, label, pageId, onNavigate, onFollow,
         onFollow?.();
         if (!onNavigate || !shouldHandleNavigation(event)) return;
         event.preventDefault();
-        onNavigate(href, { pageId });
+        onNavigate(href);
       }}
     >
       {label}
@@ -435,7 +416,9 @@ function SidebarLink({ currentPageId, href, label, pageId, onNavigate, onFollow,
 
 function Sidebar({ currentPageId, siteRoot, onNavigate, mobile, open, onClose, closeButtonRef }) {
   const currentArea = getReferenceArea(currentPageId);
-  const [openAreas, setOpenAreas] = useState(() => readOpenAreas(currentArea?.id));
+  const [openAreas, setOpenAreas] = useState(() =>
+    resolveOpenSidebarAreas(readPreference(window, sidebarStorageKey), currentArea?.id),
+  );
   const navigationRef = useRef(null);
   const navRef = useRef(null);
   const positionedInitialPage = useRef(false);
@@ -454,10 +437,7 @@ function Sidebar({ currentPageId, siteRoot, onNavigate, mobile, open, onClose, c
   const syncScrollState = useCallback(() => {
     const nav = navRef.current;
     if (!nav) return;
-    const next = {
-      up: nav.scrollTop > 1,
-      down: nav.scrollTop + nav.clientHeight < nav.scrollHeight - 1,
-    };
+    const next = getScrollFadeState(nav.scrollTop, nav.clientHeight, nav.scrollHeight);
     setScrollState((current) => {
       if (current.up === next.up && current.down === next.down) return current;
       return next;
@@ -497,7 +477,7 @@ function Sidebar({ currentPageId, siteRoot, onNavigate, mobile, open, onClose, c
       const next = new Set(current);
       if (next.has(areaId)) next.delete(areaId);
       else next.add(areaId);
-      persistOpenAreas(next);
+      writePreference(window, sidebarStorageKey, JSON.stringify([...next]));
       return next;
     });
   };
@@ -556,9 +536,9 @@ function Sidebar({ currentPageId, siteRoot, onNavigate, mobile, open, onClose, c
           <SidebarLink
             root
             currentPageId={currentPageId}
-            href={hrefFor(siteRoot, introductionPage.path)}
-            label={introductionPage.label}
-            pageId={introductionPage.id}
+            href={hrefFor(siteRoot, homePage.path)}
+            label={homePage.label}
+            pageId={homePage.id}
             onNavigate={onNavigate}
             onFollow={() => onClose(false)}
           />
@@ -664,8 +644,7 @@ function Sidebar({ currentPageId, siteRoot, onNavigate, mobile, open, onClose, c
 
 export function ReactShell({
   currentPageId,
-  siteRootHref,
-  siteRoot = siteRootHref || "./",
+  siteRoot,
   onNavigate,
   children,
 }) {
@@ -710,18 +689,11 @@ export function ReactShell({
     }
   };
 
-  const navigate = (event, href, pageId) => {
-    if (!onNavigate || !shouldHandleNavigation(event)) return;
-    event.preventDefault();
-    onNavigate(href, { pageId });
-  };
-
   const navigateHome = (event) => {
     if (!onNavigate || !shouldHandleNavigation(event)) return;
     event.preventDefault();
 
-    const homeHref = hrefFor(siteRoot);
-    onNavigate(homeHref, { pageId: introductionPage.id });
+    onNavigate(hrefFor(siteRoot));
   };
 
   return (
