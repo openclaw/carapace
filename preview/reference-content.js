@@ -32,7 +32,6 @@ const brandMarkHoverUrl = new URL("./assets/openclaw-mark-hover.png", import.met
 const brandMarkUrl = new URL("./assets/openclaw-mark.png", import.meta.url).href;
 const pairQrUrl = new URL("./assets/pair-qr.svg", import.meta.url).href;
 const homeArtworkUrl = new URL("./assets/carapace-home-artwork.avif", import.meta.url).href;
-const brandFaviconUrl = new URL("./assets/openclaw-favicon.svg", import.meta.url).href;
 
 function pageIntro(eyebrow, title, lede) {
   return `<header class="reference-intro"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${lede}</p></header>`;

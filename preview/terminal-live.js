@@ -1,6 +1,5 @@
 import { createGhosttyTerminal } from "@openclaw/libterminal/browser";
-import { resolvePreviewSiteRoot } from "./router.js";
-import { terminalFontFamily, terminalTheme } from "./terminal-theme.js";
+import { previewTerminalOptions } from "./terminal-runtime.js";
 
 // Live terminal prompts: real Ghostty terminals accepting real keyboard
 // input, driven by a small client-side engine that renders the exact glyph
@@ -399,28 +398,15 @@ export function createTerminalLiveWidget(widgetId) {
 
 async function mountTerminalLive(host, widgetId, signal) {
   const widget = createTerminalLiveWidget(widgetId);
-  if (!widget) return undefined;
+  if (!widget) return;
   host.dataset.terminalLiveState = "loading";
   try {
-    const siteRoot = resolvePreviewSiteRoot(host.ownerDocument.location.href);
     const columns = Number(host.dataset.terminalLiveColumns || 80);
     const rows = Number(host.dataset.terminalLiveRows || 10);
-    const controller = await createGhosttyTerminal({
-      parent: host,
-      runtimeOptions: { wasmUrl: new URL("vendor/ghostty-vt.wasm", siteRoot).href },
-      terminalOptions: {
-        cursorBlink: false,
-        cursorStyle: "block",
-        fontFamily: terminalFontFamily(host),
-        fontSize: 20,
-        scrollback: 0,
-        theme: terminalTheme(host),
-      },
-      size: { columns, rows },
-      autoFit: false,
-      readOnly: false,
-      signal,
-    });
+    const controller = await createGhosttyTerminal(
+      previewTerminalOptions(host, { columns, rows, readOnly: false, signal }),
+    );
+    if (signal.aborted) return;
     controller.write(encoder.encode(widget.frame()));
     host.dataset.terminalLiveState = "ready";
     const apply = (decoded) => {
@@ -464,40 +450,23 @@ async function mountTerminalLive(host, widgetId, signal) {
     host.addEventListener("mousedown", (event) => {
       event.preventDefault();
       focusInput();
-    });
-    let timer;
+    }, { signal });
     if (widget.interval && widget.tick) {
-      timer = setInterval(() => {
+      const timer = setInterval(() => {
         if (signal.aborted) return;
         if (widget.tick()) controller.write(encoder.encode(widget.frame()));
       }, widget.interval);
       signal.addEventListener("abort", () => clearInterval(timer), { once: true });
     }
-    return controller;
   } catch (error) {
-    if (signal.aborted) return undefined;
+    if (signal.aborted) return;
     host.dataset.terminalLiveState = "error";
     console.error("Failed to mount live terminal", error);
-    return undefined;
   }
 }
 
-export function bindTerminalLive(root = globalThis.document) {
-  const abortController = new AbortController();
-  const controllers = new Set();
+export function bindTerminalLive(root, signal) {
   for (const host of root.querySelectorAll("[data-terminal-live]")) {
-    void mountTerminalLive(host, host.dataset.terminalLive, abortController.signal).then((controller) => {
-      if (!controller) return;
-      if (abortController.signal.aborted) {
-        controller.dispose();
-        return;
-      }
-      controllers.add(controller);
-    });
+    void mountTerminalLive(host, host.dataset.terminalLive, signal);
   }
-  return () => {
-    abortController.abort();
-    for (const controller of controllers) controller.dispose();
-    controllers.clear();
-  };
 }

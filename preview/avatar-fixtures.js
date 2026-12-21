@@ -1,14 +1,3 @@
-const avatarPalettes = [
-  ["#1b1b20", "#ff5c46", "#ffd166", "#8be28b"],
-  ["#15161a", "#6d7cff", "#ff7ac6", "#a8f0e0"],
-  ["#1a1715", "#ff8f3d", "#f9dc5c", "#5ed0c7"],
-  ["#17151d", "#a978ff", "#ff6b8a", "#7ee787"],
-  ["#15191c", "#54d2d2", "#ffcb77", "#ff6b6b"],
-  ["#1b1622", "#f15bb5", "#fee440", "#00bbf9"],
-  ["#171b16", "#9be564", "#f5a65b", "#5b8e7d"],
-  ["#1b1717", "#ef476f", "#ffd166", "#06d6a0"],
-];
-
 export const avatarFixturePeople = [
   { name: "Shelly", role: "Product" },
   { name: "Barnacle", role: "Research" },

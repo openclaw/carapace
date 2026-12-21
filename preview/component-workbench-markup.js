@@ -10,7 +10,6 @@ import {
   applicationModels as applicationModelCatalog,
 } from "./application-model-controls.js";
 import {
-  applicationCameraPreviewMarkup,
   applicationComposerPrimaryMarkup,
   applicationTalkToggleMarkup,
 } from "./application-screens.js";

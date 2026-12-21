@@ -9,7 +9,7 @@ import {
   getWorkbenchDefinition,
   normalizeWorkbenchState,
 } from "../preview/component-workbench-config.js";
-import { isComponentWorkbenchPage } from "../preview/component-workbench.js";
+import { isComponentWorkbenchPage, renderWorkbenchSpecimen } from "../preview/component-workbench.js";
 import { registeredIconNames } from "../preview/lucide.js";
 import { referencePages } from "../preview/navigation.js";
 
@@ -87,11 +87,29 @@ function renderedCorpus(pageId: string) {
   const definition = getWorkbenchDefinition(pageId);
   if (!definition?.markup) return "";
   return stateVariants(definition)
-    .map((state) => definition.markup(state))
+    .map((state) => {
+      const specimen = { innerHTML: "", closest: () => null };
+      renderWorkbenchSpecimen(specimen, definition, state);
+      return specimen.innerHTML;
+    })
     .join("\n");
 }
 
 describe("workbench markup and binder contract", () => {
+  test("keeps preview wrappers out of copyable markup", () => {
+    const specimen = { innerHTML: "" };
+    const action = getWorkbenchDefinition("primitive-action");
+    const snippet = renderWorkbenchSpecimen(specimen, action, { variant: "icon" });
+    expect(snippet).toContain("oc-action-icon");
+    expect(snippet).not.toContain("primitive-row");
+    expect(specimen.innerHTML).toBe(`<div class="primitive-row">${snippet}</div>`);
+
+    const loader = getWorkbenchDefinition("primitive-loader");
+    const plain = renderWorkbenchSpecimen(specimen, loader, { size: "md", label: true });
+    expect(plain).toContain("oc-loader");
+    expect(specimen.innerHTML).toBe(plain);
+  });
+
   test("every binder hook selector renders in at least one state", () => {
     const failures: string[] = [];
     for (const pageId of workbenchPageIds) {

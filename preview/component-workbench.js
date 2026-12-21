@@ -325,7 +325,15 @@ function createChoiceControl(pageId, control, state, update) {
   return fieldset;
 }
 
+export function renderWorkbenchSpecimen(specimen, definition, state) {
+  const markup = definition.markup(state);
+  if (definition.render) definition.render(specimen, state);
+  else specimen.innerHTML = markup;
+  return markup;
+}
+
 function renderWorkbenchComparison(specimen, definition, comparison, update) {
+  const snippets = [];
   const list = createElement(
     "div",
     `component-workbench-comparison component-workbench-comparison-${comparison.layout}`,
@@ -338,13 +346,15 @@ function renderWorkbenchComparison(specimen, definition, comparison, update) {
     const label = createElement("p", "component-workbench-comparison-label");
     label.textContent = item.label;
     const preview = createElement("div", "component-workbench-comparison-preview");
-    definition.render(preview, item.state);
+    const markup = renderWorkbenchSpecimen(preview, definition, item.state);
+    snippets.push(`<!-- ${item.label} -->\n${markup}`);
     row.append(label, preview);
     list.append(row);
     definition.bind?.(preview, item.state, update);
   }
 
   specimen.replaceChildren(list);
+  return snippets.join("\n\n");
 }
 
 function createToggleControl(control, state, update) {
@@ -380,16 +390,11 @@ function mountWorkbenchDefinition(workbench, pageId) {
   const apply = () => {
     const comparison = getWorkbenchComparison(definition, state);
     if (comparison) {
-      renderWorkbenchComparison(specimen, definition, comparison, update);
-      renderWorkbenchCode(
-        code,
-        comparison.items
-          .map((item) => `<!-- ${item.label} -->\n${definition.markup(item.state)}`)
-          .join("\n\n"),
-      );
+      const markup = renderWorkbenchComparison(specimen, definition, comparison, update);
+      renderWorkbenchCode(code, markup);
     } else {
-      definition.render(specimen, state);
-      renderWorkbenchCode(code, definition.markup(state));
+      const markup = renderWorkbenchSpecimen(specimen, definition, state);
+      renderWorkbenchCode(code, markup);
       definition.bind?.(specimen, state, update);
     }
     if (controls) syncControlInputs(controls, state);

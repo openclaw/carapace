@@ -136,7 +136,7 @@ function RouteView({ route, siteRoot, navigation }) {
     setReferenceLoadError(null);
     const finishMount = (mountRoot = root) => {
       if (disposed) return;
-      lifecycle = mountPage(mountRoot, { pageId: route.pageId });
+      lifecycle = mountPage(mountRoot);
     };
     if (staticRoute && staticContent === null) {
       void loadStaticRouteContent(route.pageId, siteRoot)

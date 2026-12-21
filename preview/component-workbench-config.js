@@ -325,10 +325,7 @@ const definitions = {
       },
     ],
     markup: settingsApplicationMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = settingsApplicationMarkup(state);
-    },
-    bind(specimen, state, update) {
+    bind(specimen, _state, update) {
       specimen.querySelectorAll("[data-workbench-density]").forEach((button) => {
         button.addEventListener("click", () => {
           update("density", button.dataset.workbenchDensity);
@@ -363,9 +360,6 @@ const definitions = {
       },
     ],
     markup: operationsApplicationMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = operationsApplicationMarkup(state);
-    },
     bind(specimen, state, update) {
       bindApplicationNavigation(specimen, state, update);
       specimen.querySelectorAll("[data-workbench-application-view]").forEach((button) => {
@@ -421,12 +415,6 @@ const definitions = {
         inspector: state.dock !== "hidden",
       });
     },
-    render(specimen, state) {
-      specimen.innerHTML = workspaceApplicationMarkup({
-        ...state,
-        inspector: state.dock !== "hidden",
-      });
-    },
     bind(specimen, state, update) {
       bindApplicationModelControls(specimen, state, update);
       bindApplicationComposer(specimen, state, update);
@@ -458,9 +446,6 @@ const definitions = {
       },
     ],
     markup: sessionsApplicationMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = sessionsApplicationMarkup(state);
-    },
     bind(specimen, state, update) {
       bindApplicationNavigation(specimen, state, update);
     },
@@ -486,9 +471,6 @@ const definitions = {
       ...modelControls,
     ],
     markup: quickChatApplicationMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = quickChatApplicationMarkup(state);
-    },
     bind(specimen, state, update) {
       bindApplicationModelControls(specimen, state, update);
       bindApplicationComposer(specimen, state, update);
@@ -647,9 +629,6 @@ const definitions = {
       },
     ],
     markup: markdownWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = markdownWorkbenchMarkup(state);
-    },
   },
   "spiral-loader": {
     defaults: { size: "24" },
@@ -663,9 +642,6 @@ const definitions = {
       },
     ],
     markup: spiralLoaderWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = spiralLoaderWorkbenchMarkup(state);
-    },
   },
   "text-shimmer": {
     defaults: { example: "inline" },
@@ -679,9 +655,6 @@ const definitions = {
       },
     ],
     markup: textShimmerWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = textShimmerWorkbenchMarkup(state);
-    },
   },
   "user-message": {
     defaults: { content: "text" },
@@ -718,9 +691,6 @@ const definitions = {
       { id: "branded", label: "App accent", type: "toggle" },
     ],
     markup: mcpAppWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = mcpAppWorkbenchMarkup(state);
-    },
   },
   "search-tool": createToolWorkbenchDefinition("search"),
   "thinking-tool": createToolWorkbenchDefinition("thinking"),
@@ -746,9 +716,6 @@ const definitions = {
       },
     ],
     markup: todoToolWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = todoToolWorkbenchMarkup(state);
-    },
   },
   "plan-tool": {
     defaults: { state: "complete", open: true, approved: false },
@@ -864,9 +831,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: sidebarWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = sidebarWorkbenchMarkup(state);
-    },
     bind(specimen, _state, update) {
       bindSidebars(specimen, {
         onWorkspaceChange: (workspace) => update("workspace", workspace, { render: false }),
@@ -918,9 +882,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: clipboardTextWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = clipboardTextWorkbenchMarkup(state);
-    },
   },
   "primitive-dialog": {
     defaults: { fullScreenNarrow: false },
@@ -932,9 +893,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: dialogWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = dialogWorkbenchMarkup(state);
-    },
   },
   "primitive-empty": {
     defaults: { state: "first-use", bordered: false },
@@ -943,9 +901,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       { id: "bordered", label: "Border", type: "toggle" },
     ],
     markup: emptyWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = emptyWorkbenchMarkup(state);
-    },
   },
   "primitive-segmented": {
     defaults: { type: "toggle", selected: "preview" },
@@ -963,9 +918,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: segmentedWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = segmentedWorkbenchMarkup(state);
-    },
     bind(specimen, _state, update) {
       specimen.querySelectorAll("[data-workbench-segmented-value]").forEach((button) => {
         button.addEventListener("click", () =>
@@ -1034,9 +986,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: bannerWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = bannerWorkbenchMarkup(state);
-    },
     bind(specimen) {
       specimen
         .querySelector("[data-workbench-banner-dismiss]")
@@ -1057,9 +1006,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: collapsibleWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = collapsibleWorkbenchMarkup(state);
-    },
   },
   "primitive-flow": {
     defaults: { orientation: WORKBENCH_ALL_VALUE },
@@ -1073,9 +1019,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: flowWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = flowWorkbenchMarkup(state);
-    },
   },
   "primitive-table": {
     defaults: {
@@ -1120,9 +1063,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: tableWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = tableWorkbenchMarkup(state);
-    },
     bind(specimen) {
       specimen.querySelectorAll("[data-workbench-table-expand]").forEach((button) => {
         button.addEventListener("click", () => {
@@ -1159,9 +1099,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: gridWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = gridWorkbenchMarkup(state);
-    },
   },
   "primitive-brand-banner": {
     defaults: {
@@ -1256,9 +1193,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: brandBannerWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = brandBannerWorkbenchMarkup(state);
-    },
     bind(specimen, state) {
       for (const image of specimen.querySelectorAll(".oc-brand-banner-art img")) {
         applyBannerShader(image, state.shader, { tone: state.tone });
@@ -1280,9 +1214,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: heroWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = heroWorkbenchMarkup(state);
-    },
   },
   "primitive-section": {
     defaults: { eyebrow: true, copy: true, actions: true },
@@ -1304,9 +1235,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: sectionWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = sectionWorkbenchMarkup(state);
-    },
   },
   "primitive-link": {
     defaults: { variant: WORKBENCH_ALL_VALUE, disabled: false },
@@ -1325,9 +1253,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: linkWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = linkWorkbenchMarkup(state);
-    },
   },
   "primitive-loader": {
     defaults: { size: "md", label: true },
@@ -1346,9 +1271,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: loaderWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = loaderWorkbenchMarkup(state);
-    },
   },
   "primitive-meter": {
     defaults: { value: "64", active: true },
@@ -1366,9 +1288,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: meterWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = meterWorkbenchMarkup(state);
-    },
   },
   "primitive-skeleton-line": {
     defaults: { count: "3", width: "mixed" },
@@ -1388,9 +1307,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: skeletonLineWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = skeletonLineWorkbenchMarkup(state);
-    },
   },
   "primitive-provider-logo": {
     defaults: { size: "md", label: true, framed: false, state: "default", layout: "wrap" },
@@ -1425,9 +1341,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: providerLogoWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = providerLogoWorkbenchMarkup(state);
-    },
     bind(specimen) {
       const buttons = Array.from(
         specimen.querySelectorAll("button.oc-provider-logo, button.provider-profile-row"),
@@ -1546,9 +1459,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: autocompleteWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = autocompleteWorkbenchMarkup(state);
-    },
     bind(specimen, _state, update) {
       bindCombobox(specimen);
       specimen.querySelector("input")?.addEventListener("change", (event) => {
@@ -1735,9 +1645,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: errorMessageWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = errorMessageWorkbenchMarkup(state);
-    },
   },
   suggestions: {
     defaults: { disabled: false },
@@ -1749,9 +1656,6 @@ ${appSurfaceWorkbenchMarkup(state)}
       },
     ],
     markup: suggestionsWorkbenchMarkup,
-    render(specimen, state) {
-      specimen.innerHTML = suggestionsWorkbenchMarkup(state);
-    },
     bind(specimen) {
       const status = specimen.querySelector("[data-workbench-suggestion-status]");
       specimen.querySelectorAll("[data-agent-suggestion-value]").forEach((button) => {
