@@ -5,6 +5,7 @@ import {
 import {
   bindCommandPalettes,
 } from "../preview/command-palette.js";
+import { closeDialog, openDialog } from "../preview/dialog.js";
 import {
   bindDropdowns,
 } from "../preview/dropdown.js";
@@ -42,7 +43,7 @@ import {
 } from "../preview/table-of-contents.js";
 import {
   sidebarWorkbenchMarkup,
-} from "../preview/component-workbench-config.js";
+} from "../preview/component-workbench-markup.js";
 
 function keyboardEvent(key) {
   const event = new Event("keydown", { cancelable: true });
@@ -491,6 +492,27 @@ describe("interaction widget behavior", () => {
       true,
     );
   });
+  test("dialogs ignore repeat close requests during the exit animation", async () => {
+    const durations: number[] = [];
+    let closes = 0;
+    const dialog = {
+      open: false,
+      dataset: {},
+      ownerDocument: { defaultView: { matchMedia: () => ({ matches: true }) } },
+      animate(_frames: Keyframe[], options: KeyframeAnimationOptions) {
+        durations.push(Number(options.duration));
+        return { finished: Promise.resolve() };
+      },
+      showModal() { this.open = true; },
+      close() { this.open = false; closes++; },
+    };
+    openDialog(dialog);
+    await Promise.all([closeDialog(dialog), closeDialog(dialog)]);
+    expect(durations).toEqual([100, 100]);
+    expect(closes).toBe(1);
+    expect(dialog.dataset).toEqual({});
+  });
+
   test("filters and keyboard-navigates command palette results", () => {
     class Element extends EventTarget {
       attributes = new Map();

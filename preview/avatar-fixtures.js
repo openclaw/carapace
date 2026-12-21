@@ -44,7 +44,7 @@ function hexToHue(hex) {
   return Math.round(((h * 60) + 360) % 360);
 }
 
-export const avatarStyles = ["mosaic", "quad", "rings"];
+const avatarStyles = ["mosaic", "quad", "rings"];
 
 export function avatarFixtureUrl(seed, { color, style, animated = false } = {}) {
   // Deterministic identity art: any stable string works as the seed — a
@@ -144,8 +144,6 @@ export function avatarFixtureUrl(seed, { color, style, animated = false } = {}) 
 // Default identity: a pixel claw for agents and surfaces without their own
 // avatar. Deterministic, matching the generated-people art style.
 export function clawAvatarUrl() {
-  // Default identity: a pixel crab — eye stalks, two big pincers, side
-  // legs — for agents and surfaces without their own avatar.
   const shell = "#f5654a";
   const deep = "#b23a28";
   const mid = "#e05540";

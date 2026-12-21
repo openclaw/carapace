@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getReferenceArea, getReferencePage, introductionPage } from "./navigation.js";
+import { getReferenceArea, getReferencePage, homePage } from "./navigation.js";
 import { mountPage } from "./page-lifecycle.js";
 import { ReactShell } from "./react-shell.jsx";
 import {
@@ -64,7 +64,7 @@ function loadReferenceRuntime() {
 }
 
 function routeLabel(pageId) {
-  if (pageId === introductionPage.id) return "Carapace";
+  if (pageId === homePage.id) return "Carapace";
   const page = getReferencePage(pageId);
   const area = getReferenceArea(pageId);
   return page?.id === area?.id ? area.label : page?.label || "Carapace";
@@ -409,7 +409,7 @@ function PreviewApp({ initialRoute, siteRoot }) {
   return (
     <ReactShell
       currentPageId={entry.route.pageId}
-      siteRootHref={siteRoot}
+      siteRoot={siteRoot}
       onNavigate={navigate}
     >
       <RouteView

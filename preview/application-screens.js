@@ -1,9 +1,7 @@
 import { agentIcon } from "./agent-icons.js";
 import { avatarFixtureUrl } from "./avatar-fixtures.js";
-import {
-  applicationModelControlsMarkup,
-  escapeAttribute,
-} from "./application-model-controls.js";
+import { escapeAttribute } from "./markup.js";
+import { applicationModelControlsMarkup } from "./application-model-controls.js";
 
 const openClawMarkUrl = new URL("./assets/openclaw-mark.png", import.meta.url).href;
 

@@ -22,7 +22,7 @@ import {
 } from "../preview/tabs.js";
 import {
   getScrollFadeState,
-} from "../preview/shell.js";
+} from "../preview/shell-state.js";
 import {
   bindSensitiveInputs,
 } from "../preview/sensitive-input.js";
@@ -65,7 +65,7 @@ import {
   textShimmerWorkbenchMarkup,
   toastWorkbenchMarkup,
   userMessageWorkbenchMarkup,
-} from "../preview/component-workbench-config.js";
+} from "../preview/component-workbench-markup.js";
 import { bannerTones } from "../preview/banner-artwork.js";
 
 function keyboardEvent(key) {

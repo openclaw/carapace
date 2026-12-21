@@ -126,6 +126,8 @@ Font binaries, logos, mascot artwork, and site-specific media are not part of th
 
 The Pages workflow publishes the reference surface at `https://carapace.design/`. Its Applications area includes interactive settings, operations, workspace, Sessions, and Quick Chat screens with model, state, theme, and viewport controls.
 
+The preview remembers the theme and expanded sidebar sections in local storage. If storage is blocked or full, these controls still work for the current page.
+
 Run the preview locally or build its static output:
 
 ```bash

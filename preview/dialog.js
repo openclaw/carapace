@@ -1,5 +1,6 @@
-const dialogMotion = (dialog, opening) => {
-  const reduced = dialog.ownerDocument.defaultView
+function dialogMotion(dialog, opening) {
+  if (typeof dialog.animate !== "function") return null;
+  const reduced = dialog.ownerDocument?.defaultView
     ?.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return dialog.animate(
     opening
@@ -16,7 +17,21 @@ const dialogMotion = (dialog, opening) => {
       easing: "cubic-bezier(0.2, 0, 0, 1)",
     },
   );
-};
+}
+
+export function openDialog(dialog) {
+  dialog.showModal();
+  dialogMotion(dialog, true);
+}
+
+export async function closeDialog(dialog) {
+  if (!dialog.open || dialog.dataset.closing === "true") return;
+  dialog.dataset.closing = "true";
+  const animation = dialogMotion(dialog, false);
+  if (animation) await animation.finished;
+  delete dialog.dataset.closing;
+  dialog.close();
+}
 
 export function bindDialogs(root = document) {
   const components = [...root.querySelectorAll("[data-dialog]")];
@@ -26,24 +41,15 @@ export function bindDialogs(root = document) {
     const trigger = component.querySelector("[data-dialog-open]");
     if (!dialog || !trigger) continue;
 
-    const close = async () => {
-      if (!dialog.open || dialog.dataset.closing === "true") return;
-      dialog.dataset.closing = "true";
-      await dialogMotion(dialog, false).finished;
-      delete dialog.dataset.closing;
-      dialog.close();
-    };
-
     trigger.addEventListener("click", () => {
-      dialog.showModal();
-      dialogMotion(dialog, true);
+      openDialog(dialog);
     });
     dialog.addEventListener("click", (event) => {
-      if (event.target === dialog || event.target.closest("[data-dialog-close]")) close();
+      if (event.target === dialog || event.target.closest("[data-dialog-close]")) closeDialog(dialog);
     });
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
-      close();
+      closeDialog(dialog);
     });
     dialog.addEventListener("close", () => trigger.focus());
   }

@@ -217,16 +217,9 @@ const icons = {
 // subset; unregistered names render as nothing at runtime.
 export const registeredIconNames = Object.freeze(Object.keys(icons));
 
-export function createIcons(options = {}) {
-  const {
-    root = document,
-    nameAttr = "data-lucide",
-    attrs = {},
-    inTemplates = false,
-  } = options;
-
-  for (const element of root.querySelectorAll(`[${nameAttr}]`)) {
-    const name = element.getAttribute(nameAttr);
+function createIcons({ root = document, attrs = {} } = {}) {
+  for (const element of root.querySelectorAll("[data-lucide]")) {
+    const name = element.getAttribute("data-lucide");
     const icon = icons[name];
     if (!icon) {
       console.warn(`Lucide icon "${name}" is not registered.`);
@@ -246,12 +239,6 @@ export function createIcons(options = {}) {
       class: className,
     });
     element.replaceWith(svg);
-  }
-
-  if (inTemplates) {
-    for (const template of root.querySelectorAll("template")) {
-      createIcons({ ...options, root: template.content });
-    }
   }
 }
 

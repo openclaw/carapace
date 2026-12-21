@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { avatarFixtureUrl, clawAvatarUrl, resolveAvatarUrl } from "../preview/avatar-fixtures.js";
 import {
   readFile,
 } from "node:fs/promises";
@@ -40,7 +41,7 @@ import {
 } from "../preview/search.js";
 import {
   resolveOpenSidebarAreas,
-} from "../preview/shell.js";
+} from "../preview/shell-state.js";
 import {
   nextThemeMode,
   resolveThemeMode,
@@ -320,7 +321,7 @@ describe("preview contracts", () => {
     const cname = await readFile("preview/public/CNAME", "utf8");
     const home = await readFile("preview/index.html", "utf8");
     const referenceContent = await readFile("preview/reference-content.js", "utf8");
-    const shell = await readFile("preview/shell.js", "utf8");
+    const shell = await readFile("preview/react-shell.jsx", "utf8");
 
     expect(packageJson).toMatchObject({
       name: "@openclaw/carapace",
@@ -474,6 +475,11 @@ describe("preview contracts", () => {
     expect(resolveThemeMode("system", true)).toBe("dark");
     expect(resolveThemeMode("system", false)).toBe("light");
   });
+  test("the documented avatar resolver uses the claw for unknown identities", () => {
+    expect(resolveAvatarUrl("Shelly")).toBe(avatarFixtureUrl("Shelly"));
+    expect(resolveAvatarUrl("Unknown")).toBe(clawAvatarUrl());
+    expect(resolveAvatarUrl("")).toBe(clawAvatarUrl());
+  });
   test("renders accessible shell icons", () => {
     for (const name of ["menu", "search", "github", "external", "sun", "moon", "system"] as const) {
       const markup = icon(name);
@@ -482,15 +488,15 @@ describe("preview contracts", () => {
       expect(markup).toMatch(/<(path|circle|rect)/);
     }
   });
-  test("uses local brand marks without adding click behavior", async () => {
-    const shell = await readFile("preview/shell.js", "utf8");
+  test("uses local brand marks in the live shell", async () => {
+    const shell = await readFile("preview/react-shell.jsx", "utf8");
 
     expect(shell).toContain('new URL("./assets/openclaw-mark.png", import.meta.url).href');
     expect(shell).toContain('new URL("./assets/openclaw-mark-hover.png", import.meta.url).href');
-    expect(shell).toContain('src="${brandMarkUrl}"');
-    expect(shell).toContain('src="${brandMarkHoverUrl}"');
-    expect(shell).toContain("const faviconUrl = brandMarkHoverUrl;");
-    expect(shell).toContain('<span class="brand-wordmark">Carapace</span>');
+    expect(shell).toContain('src={brandMarkUrl}');
+    expect(shell).toContain('src={brandMarkHoverUrl}');
+    expect(shell).toContain("favicon.href = brandMarkHoverUrl;");
+    expect(shell).toContain('<span className="brand-wordmark">Carapace</span>');
     expect(shell).not.toContain("openclaw.ai/favicon.svg");
     expect(shell).not.toContain('document.querySelector(".brand")?.addEventListener("click"');
   });
@@ -503,7 +509,7 @@ describe("preview contracts", () => {
     expect(app).toContain("updateDocumentMetadata(route.pageId, route.path)");
   });
   test("renders the header search as a complete command field", async () => {
-    const shell = await readFile("preview/shell.js", "utf8");
+    const shell = await readFile("preview/react-shell.jsx", "utf8");
     const previewStyles = await readFile("preview/preview.css", "utf8");
 
     expect(shell).toContain("shell-command-field");
@@ -515,16 +521,16 @@ describe("preview contracts", () => {
     expect(previewStyles).toContain(
       ".topbar-actions {\n  grid-column: 3;\n  display: flex;\n  gap: 8px;",
     );
-    expect(shell).toContain('${icon("menu")}');
+    expect(shell).toContain('<Icon name="menu" />');
     expect(previewStyles).toContain(".mobile-nav-trigger svg");
     expect(previewStyles).toContain("transform: translateX(-50%)");
     expect(previewStyles).toContain(".search-trigger:is(:hover, :active)");
   });
   test("renders foundation pages at the sidebar root", async () => {
-    const shell = await readFile("preview/shell.js", "utf8");
+    const shell = await readFile("preview/react-shell.jsx", "utf8");
 
     expect(shell).toContain('.filter((area) => area.id !== "foundations")');
-    expect(shell.match(/class="sidebar-root-link"/g)).toHaveLength(2);
+    expect(shell.match(/<SidebarLink\s+root\s/g)).toHaveLength(2);
     expect(await readFile("preview/preview.css", "utf8")).toContain(
       ".sidebar-root-link + .sidebar-area",
     );
@@ -582,6 +588,8 @@ describe("preview contracts", () => {
   test("preserves independent sidebar disclosures and local page sequence", () => {
     expect([...resolveOpenSidebarAreas(null)]).toEqual([]);
     expect([...resolveOpenSidebarAreas("[]")]).toEqual([]);
+    expect([...resolveOpenSidebarAreas("broken", "charts")]).toEqual(["charts"]);
+    expect([...resolveOpenSidebarAreas("{}", "charts")]).toEqual(["charts"]);
     expect([...resolveOpenSidebarAreas('["interface"]', "foundations")]).toEqual([
       "interface",
       "foundations",

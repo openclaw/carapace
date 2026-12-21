@@ -1,3 +1,4 @@
+import { escapeAttribute } from "./markup.js";
 import { mcpAppBrand, mcpAppDemoBody, mcpAppFrame, mcpAppState } from "./mcp-app.js";
 import { agentIcon } from "./agent-icons.js";
 import {
@@ -23,13 +24,13 @@ import {
   resolveToastTone,
 } from "./toast.js";
 
-export const interactiveArtifactUrl = new URL("./assets/carapace-home-artwork.avif", import.meta.url).href;
+const interactiveArtifactUrl = new URL("./assets/carapace-home-artwork.avif", import.meta.url).href;
 const bannerCrustaceanUrls = {
   lobster: new URL("./assets/carapace-lobster-artwork.avif", import.meta.url).href,
   shrimp: new URL("./assets/carapace-shrimp-artwork.avif", import.meta.url).href,
   hermit: new URL("./assets/carapace-hermit-artwork.avif", import.meta.url).href,
 };
-export const interactiveOpenClawMarkUrl = new URL("./assets/openclaw-mark.png", import.meta.url).href;
+const interactiveOpenClawMarkUrl = new URL("./assets/openclaw-mark.png", import.meta.url).href;
 
 function userFixtureAvatarMarkup(name) {
   return `<span class="oc-avatar oc-avatar-xs oc-avatar-pixel" aria-hidden="true"><img class="oc-avatar-image" src="${avatarFixtureUrl(name)}" alt="" width="24" height="24" /></span>`;
@@ -83,7 +84,7 @@ export const inputGroupStates = [
   { label: "Disabled", value: "disabled" },
 ];
 
-export const sidebarWorkspaces = [
+const sidebarWorkspaces = [
   {
     id: "openclaw",
     label: "OpenClaw",
@@ -335,7 +336,7 @@ export const providerLogoStates = [
   { label: "Disabled", value: "disabled" },
 ];
 
-export const providerLogoProviders = [
+const providerLogoProviders = [
   { id: "openai", name: "OpenAI", color: "#10a37f" },
   { id: "anthropic", name: "Anthropic", color: "#d97757" },
   { id: "gemini", name: "Gemini", color: "#4285f4" },
@@ -380,7 +381,7 @@ export const gridItemCounts = [
   { label: "6", value: "6" },
 ];
 
-export const gridItemLabels = ["Foundations", "Components", "Resources", "Tokens", "Themes", "Patterns"];
+const gridItemLabels = ["Foundations", "Components", "Resources", "Tokens", "Themes", "Patterns"];
 
 export const linkVariants = [
   { label: "Inline", value: "inline" },
@@ -453,14 +454,6 @@ export const applicationSessionListStates = [
   { label: "Empty", value: "empty" },
   { label: "Error", value: "error" },
 ];
-
-export function escapeHtml(value = "") {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
 
 export function compactIconMarkup(markup) {
   return markup.replace(
@@ -745,13 +738,13 @@ export function appSurfaceWorkbenchMarkup({ toolbar = true, card = true } = {}) 
 </div>`;
 }
 
-export function sidebarAvatarMarkup(seed, label, attributes = "") {
+function sidebarAvatarMarkup(seed, label, attributes = "") {
   return `<span class="oc-avatar oc-avatar-sm oc-avatar-pixel" ${attributes}>
   <img class="oc-avatar-image" src="${avatarFixtureUrl(seed)}" alt="${label}" width="28" height="28" />
 </span>`;
 }
 
-export function sidebarWorkspacePanelMarkup(workspace, active) {
+function sidebarWorkspacePanelMarkup(workspace, active) {
   return `<div class="oc-sidebar-workspace-panel" data-sidebar-workspace-panel="${workspace.id}" data-active="${active}" aria-hidden="${!active}"${active ? "" : " inert"}>
   ${workspace.groups
     .map(
@@ -963,7 +956,7 @@ export function inputAreaWorkbenchMarkup({ state = "default", message = true } =
 
   return `<div class="oc-field">
   <label class="oc-field-label" for="${example.id}">${example.label}</label>
-  <textarea class="oc-textarea" id="${example.id}" name="${example.name}"${example.placeholder} autocomplete="off"${invalidAttribute}${describedBy}${disabledAttribute}>${escapeHtml(example.value)}</textarea>${messageMarkup}
+  <textarea class="oc-textarea" id="${example.id}" name="${example.name}"${example.placeholder} autocomplete="off"${invalidAttribute}${describedBy}${disabledAttribute}>${escapeAttribute(example.value)}</textarea>${messageMarkup}
 </div>`;
 }
 
@@ -1056,7 +1049,7 @@ export function inputGroupWorkbenchMarkup({
 
   return `<div class="oc-field">
   <label class="oc-field-label" for="${example.id}">${example.label}</label>
-  <span class="oc-input-group">${prefixMarkup}<input class="oc-input" id="${example.id}" name="${example.name}" type="${example.type}" value="${escapeHtml(example.value)}"${example.attrs}${invalidAttribute}${describedByAttribute}${disabledAttribute} />${suffixMarkup}</span>${messageMarkup}
+  <span class="oc-input-group">${prefixMarkup}<input class="oc-input" id="${example.id}" name="${example.name}" type="${example.type}" value="${escapeAttribute(example.value)}"${example.attrs}${invalidAttribute}${describedByAttribute}${disabledAttribute} />${suffixMarkup}</span>${messageMarkup}
 </div>`;
 }
 
@@ -1075,7 +1068,7 @@ export function autocompleteWorkbenchMarkup({ value = "", disabled = false } = {
   <div class="oc-autocomplete-field">
     <div class="oc-combobox-control">
       <span class="oc-autocomplete-icon" aria-hidden="true">${agentIcon("search")}</span>
-      <input class="oc-input" id="workbench-autocomplete-input" type="text" name="component" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="workbench-autocomplete-options" value="${escapeHtml(value)}" placeholder="Search components…" autocomplete="off"${disabledAttribute} />
+      <input class="oc-input" id="workbench-autocomplete-input" type="text" name="component" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="workbench-autocomplete-options" value="${escapeAttribute(value)}" placeholder="Search components…" autocomplete="off"${disabledAttribute} />
       <button class="oc-combobox-toggle" type="button" tabindex="-1" aria-label="Toggle component suggestions" aria-expanded="false" data-combobox-toggle${disabledAttribute}></button>
     </div>
     <ul class="oc-combobox-listbox" id="workbench-autocomplete-options" role="listbox" hidden>
@@ -1129,11 +1122,11 @@ export function attachmentButtonWorkbenchMarkup({ icon = "plus" } = {}) {
   return `<button class="oc-agent-attachment-button" type="button" aria-label="Attach">${agentIcon(icon === "paperclip" ? "paperclip" : "plus")}</button>`;
 }
 
-export function agentSpinner() {
+function agentSpinner() {
   return `<span class="oc-agent-spinner" aria-hidden="true">${agentIcon("spinner")}</span>`;
 }
 
-export function agentToolRow({
+function agentToolRow({
   icon = "",
   label,
   shimmer = false,
@@ -1444,9 +1437,9 @@ export function toolWorkbenchMarkup({
     const running = !complete && !failed && !timedOut;
     return `<div class="oc-agent-subagent-tool">${agentToolRow({
       icon: `<span class="oc-avatar oc-avatar-xs oc-avatar-pixel"><img class="oc-avatar-image" src="${avatarFixtureUrl(agentName, { animated: running })}" alt="" /></span>`,
-      label: escapeHtml(taskTitle),
+      label: escapeAttribute(taskTitle),
       shimmer: !complete && !failed && !timedOut,
-      detail: `<span class="oc-agent-subagent-name"><span class="oc-agent-subagent-owner">${escapeHtml(agentName)}</span><small>${statusLabel}</small></span>`,
+      detail: `<span class="oc-agent-subagent-name"><span class="oc-agent-subagent-owner">${escapeAttribute(agentName)}</span><small>${statusLabel}</small></span>`,
       meta: complete ? "6s" : failed ? "error" : timedOut ? "30s" : "58%",
       open,
       panel: nested,
@@ -1567,7 +1560,7 @@ export function composerWorkbenchMarkup({ status = "ready", disabled = false, dr
   return `<form class="oc-agent-input-bar" data-agent-compose-form>
   <div class="oc-agent-input-container">
     <label class="sr-only" for="workbench-composer-message">Message</label>
-    <textarea id="workbench-composer-message" class="oc-agent-input" rows="1" placeholder="Send a message..."${disabledAttribute}>${escapeHtml(draft)}</textarea>
+    <textarea id="workbench-composer-message" class="oc-agent-input" rows="1" placeholder="Send a message..."${disabledAttribute}>${escapeAttribute(draft)}</textarea>
     <div class="oc-agent-input-toolbar">
       <div class="oc-agent-input-tools">…</div>
       <div class="oc-agent-input-actions">${action}</div>
@@ -1577,7 +1570,7 @@ export function composerWorkbenchMarkup({ status = "ready", disabled = false, dr
 </form>`;
 }
 
-export function chatResponseMarkup(status, copyToolbar, meta = false) {
+function chatResponseMarkup(status, copyToolbar, meta = false) {
   if (status === "error") {
     return `<div class="oc-agent-assistant-turn"><div class="oc-agent-error-message" role="alert"><strong>Request failed</strong><p>The response could not be completed. Your draft is still available.</p></div></div>`;
   }
@@ -1599,7 +1592,7 @@ export function chatResponseMarkup(status, copyToolbar, meta = false) {
   return `<div class="oc-agent-assistant-turn">${agentToolRow({ icon: agentIcon("terminal"), label: "Ran command", detail: "bun run check" })}<div class="oc-agent-markdown"><p>The component contract is intact. The preview changes are local, the focused tests pass, and no exported token or component contract changed.</p></div>${toolbar}</div>`;
 }
 
-export function mediaGalleryMarkup(status) {
+function mediaGalleryMarkup(status) {
   const documentState =
     status === "ready"
       ? "ready"
@@ -1616,7 +1609,7 @@ export function mediaGalleryMarkup(status) {
 </div>`;
 }
 
-export function mediaStatusMarkup(status) {
+function mediaStatusMarkup(status) {
   if (status === "error") {
     return `<div class="oc-agent-media-status" data-state="error">${agentIcon("x")} Attachment inspection failed</div>`;
   }
@@ -1756,7 +1749,7 @@ export function skeletonLineWorkbenchMarkup({ count = "3", width = "mixed" } = {
 </div>`;
 }
 
-export function providerLogoMark(provider) {
+function providerLogoMark(provider) {
   const marks = {
     openai: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.181a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.096 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.984 5.984 0 0 0 13.26 24a6.055 6.055 0 0 0 5.771-4.205 5.989 5.989 0 0 0 3.997-2.9 6.055 6.055 0 0 0-.747-7.072zM13.26 22.43a4.475 4.475 0 0 1-2.876-1.04l.141-.08 4.778-2.758a.794.794 0 0 0 .392-.681v-6.736l2.02 1.168a.071.071 0 0 1 .038.052v5.582a4.504 4.504 0 0 1-4.493 4.493zm-9.661-4.126a4.47 4.47 0 0 1-.534-3.013l.141.084 4.783 2.758a.771.771 0 0 0 .78 0l5.842-3.372v2.332a.08.08 0 0 1-.033.061L9.74 19.95a4.5 4.5 0 0 1-6.141-1.646zM2.34 7.762a4.485 4.485 0 0 1 2.365-1.972V11.6a.766.766 0 0 0 .388.676l5.814 3.354-2.02 1.168a.075.075 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.762zm16.596 3.855-5.833-3.387L15.119 7.06a.075.075 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.104v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023-.141-.085-4.783-2.741a.775.775 0 0 0-.785 0L9.409 9.14V6.808a.066.066 0 0 1 .028-.061l4.83-2.786a4.499 4.499 0 0 1 6.68 4.66zm-12.64 4.135-2.02-1.163a.08.08 0 0 1-.038-.056V6.074a4.499 4.499 0 0 1 7.375-3.453l-.141.08-4.778 2.758a.794.794 0 0 0-.393.68zm1.097-2.365 2.602-1.499 2.606 1.499v2.999l-2.597 1.499-2.606-1.499z"/></svg>`,
     anthropic: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>`,
@@ -1972,7 +1965,7 @@ export function agentChatWorkbenchMarkup({
       ${attachments}
       <div class="oc-composer-dictation-status" data-workbench-composer-dictation-status hidden aria-live="polite"><span class="oc-composer-voice-bars" data-state="listening" aria-hidden="true">${Array.from({ length: 7 }, () => "<i></i>").join("")}</span><span>Listening… release to stop</span></div>
       <label class="sr-only" for="workbench-chat-message">Message</label>
-      <textarea id="workbench-chat-message" class="oc-agent-input" rows="1" placeholder="Send a message..." data-workbench-composer-input>${escapeHtml(draft)}</textarea>
+      <textarea id="workbench-chat-message" class="oc-agent-input" rows="1" placeholder="Send a message..." data-workbench-composer-input>${escapeAttribute(draft)}</textarea>
       <div class="oc-agent-input-toolbar">
         <div class="oc-agent-input-tools">
           <button class="oc-agent-attachment-button" type="button" aria-label="Attach">${agentIcon("plus")}</button>
@@ -2059,7 +2052,7 @@ export function avatarPlaygroundMarkup({
   const animatedAttribute = animated ? ' data-animated="true"' : "";
   const stateLabel = presence === "none" ? "" : ` · ${presence}`;
   const dimension = size === "xs" ? 20 : size === "sm" ? 24 : size === "lg" ? 48 : 40;
-  return `<span class="oc-avatar${sizeClass} oc-avatar-pixel"${stateAttribute}${presenceAttribute}${animatedAttribute} role="img" aria-label="${escapeHtml(seed)}${escapeHtml(stateLabel)}"><img class="oc-avatar-image" src="${avatarFixtureUrl(seed, options)}" alt="" width="${dimension}" height="${dimension}" /></span>`;
+  return `<span class="oc-avatar${sizeClass} oc-avatar-pixel"${stateAttribute}${presenceAttribute}${animatedAttribute} role="img" aria-label="${escapeAttribute(seed)}${escapeAttribute(stateLabel)}"><img class="oc-avatar-image" src="${avatarFixtureUrl(seed, options)}" alt="" width="${dimension}" height="${dimension}" /></span>`;
 }
 
 export function avatarCatalogMarkup(state) {
@@ -2076,7 +2069,7 @@ export function avatarCatalogMarkup(state) {
     )
     .join("");
   return `<div class="avatar-section-list">
-  <div><small>Playground — drive with the controls</small><div class="primitive-avatar-row"><span class="primitive-avatar-example">${avatarPlaygroundMarkup(state)}<span>${escapeHtml(state.seed ?? "Shelly")}${state.style && state.style !== "auto" ? ` · ${escapeHtml(state.style)}` : ""}</span></span></div></div>
+  <div><small>Playground — drive with the controls</small><div class="primitive-avatar-row"><span class="primitive-avatar-example">${avatarPlaygroundMarkup(state)}<span>${escapeAttribute(state.seed ?? "Shelly")}${state.style && state.style !== "auto" ? ` · ${escapeAttribute(state.style)}` : ""}</span></span></div></div>
   <div><small>Distinct generated identities — one hue and pattern per seed</small><div class="primitive-avatar-row">${generated}</div></div>
   <div><small>Pattern styles for the current seed</small><div class="primitive-avatar-row">${styleRow}</div></div>
   <div><small>States — presence dots, speaking and thinking rings, animated identity</small><div class="primitive-avatar-row">${["online", "busy", "offline"].map((presence) => `<span class="primitive-avatar-example">${avatarPlaygroundMarkup({ seed: state.seed ?? "Shelly", presence })}<span>${presence}</span></span>`).join("")}<span class="primitive-avatar-example">${avatarPlaygroundMarkup({ seed: state.seed ?? "Shelly", presence: "speaking" })}<span>speaking</span></span><span class="primitive-avatar-example">${avatarPlaygroundMarkup({ seed: state.seed ?? "Shelly", presence: "thinking" })}<span>thinking</span></span><span class="primitive-avatar-example">${avatarPlaygroundMarkup({ seed: state.seed ?? "Shelly", animated: true })}<span>animated</span></span></div></div>

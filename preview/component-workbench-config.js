@@ -139,10 +139,6 @@ import {
 
 export const WORKBENCH_ALL_VALUE = "__all__";
 
-// Markup generators and control options live in component-workbench-markup.js;
-// this module owns workbench definitions, binders, and the lookup API.
-export * from "./component-workbench-markup.js";
-
 function createToolWorkbenchDefinition(kind) {
   const expandable = !["edit", "generic"].includes(kind);
   const stateOptions =
@@ -301,6 +297,13 @@ export function bindApplicationComposer(specimen, state, update) {
   });
 }
 
+const modelControls = [
+  { id: "model", label: "Model", type: "choice", options: applicationModels },
+  { id: "picker", label: "Picker open", type: "toggle" },
+  { id: "thinking", label: "Thinking", type: "choice", options: applicationReasoningStops },
+  { id: "fast", label: "Fast mode", type: "toggle" },
+];
+
 const definitions = {
   "application-settings": {
     defaults: {
@@ -399,28 +402,7 @@ const definitions = {
         type: "choice",
         options: applicationSessionStates,
       },
-      {
-        id: "model",
-        label: "Model",
-        type: "choice",
-        options: applicationModels,
-      },
-      {
-        id: "picker",
-        label: "Picker open",
-        type: "toggle",
-      },
-      {
-        id: "thinking",
-        label: "Thinking",
-        type: "choice",
-        options: applicationReasoningStops,
-      },
-      {
-        id: "fast",
-        label: "Fast mode",
-        type: "toggle",
-      },
+      ...modelControls,
       {
         id: "voice",
         label: "Talk state",
@@ -501,28 +483,7 @@ const definitions = {
         type: "choice",
         options: applicationSessionStates,
       },
-      {
-        id: "model",
-        label: "Model",
-        type: "choice",
-        options: applicationModels,
-      },
-      {
-        id: "picker",
-        label: "Picker open",
-        type: "toggle",
-      },
-      {
-        id: "thinking",
-        label: "Thinking",
-        type: "choice",
-        options: applicationReasoningStops,
-      },
-      {
-        id: "fast",
-        label: "Fast mode",
-        type: "toggle",
-      },
+      ...modelControls,
     ],
     markup: quickChatApplicationMarkup,
     render(specimen, state) {
@@ -1811,28 +1772,7 @@ ${appSurfaceWorkbenchMarkup(state)}
       modelQuery: "",
     },
     controls: [
-      {
-        id: "model",
-        label: "Model",
-        type: "choice",
-        options: applicationModels,
-      },
-      {
-        id: "picker",
-        label: "Picker open",
-        type: "toggle",
-      },
-      {
-        id: "thinking",
-        label: "Thinking",
-        type: "choice",
-        options: applicationReasoningStops,
-      },
-      {
-        id: "fast",
-        label: "Fast mode",
-        type: "toggle",
-      },
+      ...modelControls,
       {
         id: "locked",
         label: "Locked",
