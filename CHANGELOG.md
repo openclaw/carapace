@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Update the preview to Lucide 1.94.0 and pin Bun 1.5.0 for development and release builds. The minimum remains Bun 1.4.4.
+
 - Refresh Lucide to 1.91.0 while preserving the Linux Rolldown libc selectors. Thanks @dependabot (#148).
 
 - Update Lucide to 1.89.0 and Vite to 8.4.2, preserving Linux libc filters and adding a regression check for future lockfile refreshes. Thanks @dependabot (#147).
