@@ -11,7 +11,12 @@ const blocked = {
 
 test("the initial theme script tolerates blocked storage and applies a saved theme", async () => {
   const html = await readFile("preview/index.html", "utf8");
-  const script = html.match(/<script>([\s\S]+?)<\/script>/)?.[1];
+  let script = "";
+  new HTMLRewriter().on("script:not([src])", {
+    text(chunk) {
+      script += chunk.text;
+    },
+  }).transform(html);
   if (!script) throw new Error("Missing initial theme script");
   const document = { documentElement: { dataset: { theme: "dark" } } };
   runInNewContext(script, Object.create(blocked, { document: { value: document } }));
