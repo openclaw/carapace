@@ -6,6 +6,10 @@ user-facing arc per release.
 
 ## Unreleased
 
+## 0.7.1 — 2026-12-22
+
+**Highlights:** Chart readouts now distinguish missing measurements from real zeros, and preview navigation stays within reach on small screens.
+
 - Keep chart hover readouts unbound for missing or invalid measurements instead of displaying zero or NaN.
 - Keep workbench navigation reachable and chart pages within narrow screens. Fix the introduction’s Consumer adapters link.
 
