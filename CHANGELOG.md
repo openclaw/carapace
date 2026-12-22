@@ -6,6 +6,9 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Keep chart hover readouts unbound for missing or invalid measurements instead of displaying zero or NaN.
+- Keep workbench navigation reachable and chart pages within narrow screens. Fix the introduction’s Consumer adapters link.
+
 ## 0.7.0 — 2026-12-21
 
 **Highlights:** The product theme now follows the host’s resolved light mode, the preview works when storage is blocked, and Carapace tooling requires Bun 1.4.4 or later for TLS security fixes.

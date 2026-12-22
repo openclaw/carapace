@@ -118,6 +118,9 @@ describe("preview contracts", () => {
       expect(fragment).toContain('class="preview-stage"');
       expect(fragment).not.toContain("<html");
       expect(fragment).not.toContain(legacyDisplayName);
+      for (const [, path] of fragment.matchAll(/href="\.\.\/([^"#?]+)"/g)) {
+        expect(referencePages.some((page) => page.path === path), path).toBe(true);
+      }
     }
 
     const introduction = await readFile("preview/static-routes/introduction.html", "utf8");
@@ -440,6 +443,9 @@ describe("preview contracts", () => {
     expect(candidates.some((source) => source.includes(".oc-dropdown"))).toBe(false);
   });
   test("documents separate accessible names and descriptions for charts", async () => {
+    for (const page of ["chart-base", "chart-timeseries"]) {
+      expect(getReferenceContent(page)).toContain('<div class="sr-only"><table><caption>');
+    }
     const customChart = getReferenceContent("chart-custom");
     const chartSources = await Promise.all(
       ["preview/index.html", "preview/reference-content.js"].map((path) => readFile(path, "utf8")),

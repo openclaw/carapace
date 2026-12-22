@@ -11,7 +11,12 @@ export function initChartHover(root = document) {
     try {
       const points = JSON.parse(band.getAttribute("data-oc-hover"));
       if (!Array.isArray(points) || points.length === 0) continue;
-      if (!points.every((point) => Array.isArray(point) && point.length >= 2)) continue;
+      if (!points.every((point) => {
+        if (!Array.isArray(point)) return false;
+        const value = point[1];
+        if (typeof value === "string" && value.trim()) return Number.isFinite(Number(value));
+        return Number.isFinite(value);
+      })) continue;
       // Prepare every period before binding so malformed data cannot throw on hover
       // or leave a partially usable chart with shifted period indices.
       readouts = points.map(([label, value]) =>

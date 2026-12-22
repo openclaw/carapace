@@ -30,6 +30,15 @@ import {
 } from "../preview/reference-content.js";
 
 describe("workbench shell contracts", () => {
+  test("lets the header grow when navigation wraps on narrow screens", async () => {
+    const css = await readFile("preview/preview.css", "utf8");
+    for (const selector of [".component-workbench-header", ".component-workbench-header-actions"]) {
+      const rule = css.split(selector + " {")[1].split("}")[0];
+      expect(rule).toContain("flex-wrap: wrap");
+    }
+    expect(css).not.toContain("grid-template-rows: 52px ");
+  });
+
   test("resolves adjacent workbench pages from the site root", () => {
     expect(
       resolveWorkbenchPageHref("interface/primitives/autocomplete/", "http://127.0.0.1:4173/"),

@@ -24,7 +24,7 @@ The Tailwind entry point maps tokens only. Components and product-specific layou
 
 Import `initChartHover` from `@openclaw/carapace/charts.js` and call it on the document or a container after rendering `.oc-chart-hover[data-oc-hover]` wrappers. Set `data-oc-hover` to a JSON array of `[label, value]` pairs in the chart's period order; `data-oc-hover-unit` adds an optional unit after each formatted number. Hover styling is included in `candidate/data.css`.
 
-Empty or malformed data is left unbound so the chart remains usable without a readout. After correcting or populating the attribute, call `initChartHover` again. Successfully initialized wrappers are bound once and retain their initial data.
+Values must be finite numbers or nonblank numeric strings. If a period has a missing or invalid value, the chart stays unbound so that a gap never appears as a zero. After correcting or populating the attribute, call `initChartHover` again. Successfully initialized wrappers are bound once and retain their initial data.
 
 ## Candidate entry points
 
