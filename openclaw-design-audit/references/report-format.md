@@ -7,8 +7,8 @@ Produce both `design-audit.json` and `design-audit.md`.
 ```json
 {
   "schemaVersion": 2,
-  "carapaceVersion": "v0.7.0",
-  "designSystemVersion": "v0.7.0",
+  "carapaceVersion": "v0.7.1",
+  "designSystemVersion": "v0.7.1",
   "consumerSha": "<sha>",
   "summary": {
     "errors": 0,
