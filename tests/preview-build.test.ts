@@ -186,7 +186,7 @@ describe("preview route build", () => {
           build: {
             emptyOutDir: true,
             outDir: outputDirectory,
-            rollupOptions: { input: resolve("preview/index.html") },
+            rolldownOptions: { input: resolve("preview/index.html") },
           },
         });
 

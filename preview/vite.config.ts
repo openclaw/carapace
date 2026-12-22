@@ -53,13 +53,14 @@ export default defineConfig({
   build: {
     emptyOutDir: true,
     outDir: resolve(previewRoot, "../dist/preview"),
-    rollupOptions: {
+    rolldownOptions: {
       input: resolve(previewRoot, "index.html"),
       output: {
-        manualChunks(id) {
-          if (id.includes("/node_modules/react")) return "preview-vendor";
-          if (id.includes("/node_modules/lucide/")) return "preview-icons";
-          return undefined;
+        codeSplitting: {
+          groups: [
+            { name: "preview-vendor", test: /\/node_modules\/react/ },
+            { name: "preview-icons", test: /\/node_modules\/lucide\// },
+          ],
         },
       },
     },
