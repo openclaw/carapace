@@ -443,6 +443,8 @@ describe("preview contracts", () => {
     expect(candidates.some((source) => source.includes(".oc-dropdown"))).toBe(false);
   });
   test("documents separate accessible names and descriptions for charts", async () => {
+    const chartStyles = await readFile("preview/lab.css", "utf8");
+    expect(chartStyles).toMatch(/\.oc-chart\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
     for (const page of ["chart-base", "chart-timeseries"]) {
       expect(getReferenceContent(page)).toContain('<div class="sr-only"><table><caption>');
     }

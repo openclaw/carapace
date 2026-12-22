@@ -2638,6 +2638,7 @@ a.oc-layer-card-primary:hover {
 
 .oc-chart {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   gap: var(--oc-space-4);
   margin: 0;
@@ -2649,6 +2650,7 @@ a.oc-layer-card-primary:hover {
 
 .oc-chart-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--oc-space-4);
