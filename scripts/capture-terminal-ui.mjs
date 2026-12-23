@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { spawnLocalPty } from "@openclaw/libterminal/node";
 import { terminalTokens } from "../preview/terminal-tokens.js";
+import { captureTerminalSession } from "./capture-terminal-session.mjs";
 
 const execFileAsync = promisify(execFile);
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,7 +16,6 @@ const openclawRoot = resolve(
 );
 const requireFromOpenClaw = createRequire(join(openclawRoot, "package.json"));
 const nodePty = requireFromOpenClaw("@lydell/node-pty");
-const encoder = new TextEncoder();
 const captureColumns = terminalTokens.viewports.standard.value;
 
 const driver = {
@@ -191,24 +191,6 @@ const fixtureDefinitions = [
   },
 ];
 
-function stripTerminalControls(value) {
-  return value
-    .replace(/\x1B\][^\x07]*(?:\x07|\x1B\\)/g, "")
-    .replace(/\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g, "")
-    .replace(/\r/g, "");
-}
-
-function combineChunks(chunks) {
-  const byteLength = chunks.reduce((total, chunk) => total + chunk.byteLength, 0);
-  const bytes = new Uint8Array(byteLength);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return bytes;
-}
-
 async function capturePty(definition, command) {
   const env = {
     ...process.env,
@@ -230,54 +212,7 @@ async function capturePty(definition, command) {
     driver,
   });
 
-  const chunks = [];
-  const decoder = new TextDecoder();
-  const steps = definition.steps ?? [];
-  let observed = "";
-  let stepIndex = 0;
-  let completed = false;
-  // Bytes emitted after this deadline are the app painting past the capture
-  // point -- and, once killed, its shutdown cleanup (alt-screen exit, screen
-  // clear), which used to wipe the final frame on replay. Collect a short
-  // grace window so the capture-point frame finishes painting, then cut.
-  let collectUntil = Infinity;
-  let killTimer;
-  const finish = () => {
-    if (completed) return;
-    completed = true;
-    collectUntil = Date.now() + 200;
-    // The kill also ends the output stream for apps that go quiet after the
-    // capture point; its cleanup bytes arrive past collectUntil and are dropped.
-    killTimer = setTimeout(() => session.kill(), 350);
-  };
-
-  try {
-    for await (const chunk of session.output) {
-      if (Date.now() > collectUntil) continue;
-      chunks.push(chunk);
-      observed += decoder.decode(chunk, { stream: true });
-      const plain = stripTerminalControls(observed);
-      const step = steps[stepIndex];
-      if (step && plain.includes(step.waitFor)) {
-        await session.write(encoder.encode(step.write));
-        stepIndex += 1;
-        if (stepIndex === steps.length && definition.finishAfterSteps) finish();
-      }
-      if (stepIndex === steps.length && definition.stopAfter && plain.includes(definition.stopAfter)) {
-        finish();
-      }
-    }
-  } finally {
-    if (killTimer) clearTimeout(killTimer);
-    if (!completed) session.kill();
-  }
-
-  if (!completed) {
-    throw new Error(
-      `${definition.id} did not reach its capture point. Output tail: ${stripTerminalControls(observed).slice(-1200)}`,
-    );
-  }
-  return combineChunks(chunks);
+  return captureTerminalSession(session, definition);
 }
 
 function renderFixturesModule(fixtures) {
