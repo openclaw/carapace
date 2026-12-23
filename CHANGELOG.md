@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Bound terminal preview capture time and wait for PTY cleanup when a fixture never reaches its expected marker.
+
 ## 0.7.1 — 2026-12-22
 
 **Highlights:** Chart readouts now distinguish missing measurements from real zeros, and preview navigation stays within reach on small screens.
