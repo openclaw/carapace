@@ -52,10 +52,10 @@
     "release:check": "bun scripts/check-release-version.ts"
   },
   "devDependencies": {
-    "@openclaw/libterminal": "0.5.0",
+    "@openclaw/libterminal": "0.5.1",
     "ghostty-web": "0.4.0",
     "lightningcss": "1.33.0",
-    "lucide": "1.95.0",
+    "lucide": "1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
