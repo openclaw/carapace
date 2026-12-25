@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Update the terminal preview and build tooling while preserving the correct Linux Rolldown bindings.
+
 - Bound terminal preview capture time and wait for PTY cleanup when a fixture never reaches its expected marker.
 
 ## 0.7.1 — 2026-12-22
