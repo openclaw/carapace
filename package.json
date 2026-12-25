@@ -52,14 +52,14 @@
     "release:check": "bun scripts/check-release-version.ts"
   },
   "devDependencies": {
-    "@openclaw/libterminal": "0.4.0",
+    "@openclaw/libterminal": "0.5.0",
     "ghostty-web": "0.4.0",
     "lightningcss": "1.33.0",
-    "lucide": "1.94.0",
+    "lucide": "1.95.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
-    "vite": "8.4.4",
+    "vite": "8.4.5",
     "yaml": "2.9.1"
   },
   "engines": {
