@@ -35,6 +35,14 @@ For OpenClaw and OpenClaw Foundation logos, see the
   crosses 2,000. Split along ownership seams (markup vs. behavior vs. config),
   not arbitrary line counts. Generated files and test fixtures are exempt;
   large test files should still split by surface when practical.
+- Omit explanatory source comments by default. Use clear names and code to
+  express intent. Test important invariants such as the workbench attributes
+  queried by the preview.
+- When removing comments, preserve documentation, licenses, legal notices,
+  shebangs and machine-readable directives, including compiler, build, lint,
+  type and coverage annotations. Keep comments read verbatim by tests or tools,
+  runtime attributes and icon names exactly as their consumers expect. Remove
+  blank lines and trailing spaces left by the deleted comments.
 - Preview markup is queried by attribute at runtime, so keep the contract
   tests green: binder-queried `data-workbench-*` hooks must render in at least
   one workbench state, and every `data-lucide` icon name must be registered in
