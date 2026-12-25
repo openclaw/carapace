@@ -5,10 +5,10 @@
     "": {
       "name": "@openclaw/carapace",
       "devDependencies": {
-        "@openclaw/libterminal": "0.5.0",
+        "@openclaw/libterminal": "0.5.1",
         "ghostty-web": "0.4.0",
         "lightningcss": "1.33.0",
-        "lucide": "1.95.0",
+        "lucide": "1.96.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "tailwindcss": "4.3.5",
@@ -18,7 +18,7 @@
     },
   },
   "packages": {
-    "@openclaw/libterminal": ["@openclaw/libterminal@0.5.0", "", { "peerDependencies": { "ghostty-web": "0.4.0", "node-pty": ">=1.0.0" }, "optionalPeers": ["ghostty-web", "node-pty"] }, "sha512-x4vZBPqgUAsbmPrJ72DAKWAH1Y2U0C9qS27C4Z5arcLRykIFZ+cpm/o+L744aHw7w74UOY1Ck0Rn+JEVRZKSiQ=="],
+    "@openclaw/libterminal": ["@openclaw/libterminal@0.5.1", "", { "peerDependencies": { "ghostty-web": "0.4.0", "node-pty": ">=1.0.0" }, "optionalPeers": ["ghostty-web", "node-pty"] }, "sha512-J9oTN9cuPNyYMu9yAnpOu9ZaLnMZ5GOUcYa0+QplmhYVinxBCxe1qg1nPnf3k80cjnHAKcZlCqbMQ9FNyKDkwA=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 
@@ -88,7 +88,7 @@
 
     "lightningcss-win32-x64-msvc": ["lightningcss-win32-x64-msvc@1.33.0", "", { "os": "win32", "cpu": "x64" }, "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA=="],
 
-    "lucide": ["lucide@1.95.0", "", {}, "sha512-8vln9Il6HStAjIqZFLMYrnFtMxL3U9QLh4jPqIIYbSVtohFyLnK8vN/x0JiTkWHzvyF4UkDVG5DZMt3zb/omAQ=="],
+    "lucide": ["lucide@1.96.0", "", {}, "sha512-ghqF7plsmPz9v5I7i6bk26/y+wuv79yc6k0/0ZVj8rk+GcKYEvRbmXFHKzg9323yULu1BUudS5wBtZVJJ5yfQQ=="],
 
     "nanoid": ["nanoid@3.3.20", "", { "bin": { "nanoid": "bin/nanoid.cjs" } }, "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ=="],
 

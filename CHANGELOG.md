@@ -6,7 +6,7 @@ user-facing arc per release.
 
 ## Unreleased
 
-- Update the terminal preview and build tooling while preserving the correct Linux Rolldown bindings.
+- Update the terminal preview to libterminal 0.5.1 for early rejection of blank input and refresh Lucide while preserving the correct Linux Rolldown bindings.
 
 - Bound terminal preview capture time and wait for PTY cleanup when a fixture never reaches its expected marker.
 
