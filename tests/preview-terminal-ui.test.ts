@@ -8,6 +8,7 @@ import { terminalUiFixtureManifest } from "../preview/terminal-fixtures/manifest
 import { terminalUiFixtures } from "../preview/terminal-fixtures/terminal-ui-fixtures.js";
 import { terminalTokens } from "../preview/terminal-tokens.js";
 import { createTerminalLiveWidget } from "../preview/terminal-live.js";
+import { mountTerminalReplay } from "../preview/terminal-replay.js";
 import { previewTerminalOptions } from "../preview/terminal-runtime.js";
 import { getTerminalUiContent, terminalUiContentIds } from "../preview/terminal-ui.js";
 
@@ -199,6 +200,35 @@ describe("Terminal UI reference", () => {
     expect(selection).toContain("A default is the initial selection");
     expect(selection).toContain("Subtext");
     expect(status).toContain('data-terminal-replay="setup-progress"');
+  });
+
+  test("clears the previous screen before painting a capture on mount and replay", async () => {
+    const fixture = terminalUiFixtures["setup-notices"];
+    const page = new AbortController();
+    const writes: Uint8Array[] = [];
+    let replay!: () => Promise<void>;
+    const button = {
+      addEventListener(type: string, handler: typeof replay) {
+        if (type === "click") replay = handler;
+      },
+    };
+    const host = {
+      ownerDocument: { location: { href: "https://example.org/demo/" } },
+      dataset: { terminalReplayState: "" },
+      closest: () => ({ querySelector: () => button }),
+    };
+    const terminal = { write: (bytes: Uint8Array) => writes.push(bytes) };
+    await mountTerminalReplay(host, fixture, page.signal, async () => terminal);
+    expect(host.dataset.terminalReplayState).toBe("ready");
+    const expectCleanFrame = () => {
+      expect(new TextDecoder().decode(writes[0])).toBe("\u001b[2J\u001b[3J\u001b[H");
+      expect(Buffer.concat(writes.slice(1)).toString("base64")).toBe(fixture.data);
+    };
+    expectCleanFrame();
+    writes.length = 0;
+    await replay();
+    expectCleanFrame();
+    page.abort();
   });
 
   test("the page signal disposes both live and read-only terminals", async () => {

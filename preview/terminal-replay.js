@@ -7,14 +7,19 @@ function decodeBase64(value) {
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
 
-async function mountTerminalReplay(host, fixture, signal) {
+function clearReplay(controller) {
+  controller.write(new TextEncoder().encode("\u001b[2J\u001b[3J\u001b[H"));
+}
+
+export async function mountTerminalReplay(host, fixture, signal, createTerminal = createGhosttyTerminal) {
   host.dataset.terminalReplayState = "loading";
   try {
     const { columns, rows } = fixture;
-    const controller = await createGhosttyTerminal(
+    const controller = await createTerminal(
       previewTerminalOptions(host, { columns, rows, readOnly: true, signal }),
     );
     if (signal.aborted) return;
+    clearReplay(controller);
     controller.write(decodeBase64(fixture.data));
     host.dataset.terminalReplayState = "ready";
     const button = host.closest(".terminal-runtime-capture")?.querySelector("[data-terminal-replay-again]");
@@ -43,7 +48,7 @@ async function mountTerminalReplay(host, fixture, signal) {
 // runtime paint the frame instead of receiving it as a still image.
 async function animateReplay(controller, fixture, signal) {
   const bytes = decodeBase64(fixture.data);
-  controller.write(new TextEncoder().encode("\u001b[2J\u001b[3J\u001b[H"));
+  clearReplay(controller);
   const slice = Math.max(256, Math.ceil(bytes.byteLength / 48));
   for (let offset = 0; offset < bytes.byteLength; offset += slice) {
     if (signal.aborted) return;
