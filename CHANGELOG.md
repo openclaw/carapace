@@ -6,6 +6,8 @@ user-facing arc per release.
 
 ## Unreleased
 
+- Restore terminal preview capture with OpenClaw’s current TUI fixture and setup confirmation. A failed capture or fixture teardown keeps the previous preview files.
+
 - Update the terminal preview to libterminal 0.5.1 for early rejection of blank input and refresh Lucide while preserving the correct Linux Rolldown bindings.
 
 - Bound terminal preview capture time and wait for PTY cleanup when a fixture never reaches its expected marker.
