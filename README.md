@@ -99,8 +99,9 @@ from the pinned OpenClaw commit and checks [their digests](tools/preview-assets.
 Set `OPENCLAW_SOURCE_DIR` to a matching local checkout to build the site offline
 after installing dependencies. `bun run preview:build` writes `dist/preview`.
 Open `index.html` directly or serve that directory over HTTP. The embedded
-Workboard example uses a sandboxed frame over HTTP and renders the same demo
-component inline when opened from disk.
+Workboard example uses a sandboxed frame when the static build is served over
+HTTP. It renders the same component inline during development and when opened
+from disk.
 
 For browser verification, install the browsers once and run the suite.
 

@@ -1,6 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium, webkit } from "playwright";
+import { preview as servePreview } from "vite";
 
 let browser;
 before(async () => {
@@ -170,4 +171,24 @@ test("WebKit opens the chat model picker with one click from an empty mobile dra
   await page.getByRole("textbox", { name: "Chat composer" }).focus();
   await page.getByRole("button", { name: /^Chat model:/ }).click();
   await page.getByRole("combobox", { name: "Search models" }).waitFor();
+});
+
+test("the sandboxed Workboard can load fonts from a static preview without cross-origin headers", async (t) => {
+  const server = await servePreview({
+    configFile: false,
+    build: { outDir: "dist/preview" },
+    preview: { host: "127.0.0.1", port: 0, cors: false },
+  });
+  t.after(() => server.close());
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  const port = server.httpServer.address().port;
+  await page.goto(`http://127.0.0.1:${port}/canvas.html?f=41`);
+  const panel = page.frameLocator("iframe[title=Workboard]").locator(".workboard-board").first();
+  await panel.waitFor({ timeout: 5000 });
+  const fonts = await panel.evaluate(async (board) => {
+    const loaded = await board.ownerDocument.fonts.ready;
+    return [...loaded].filter((font) => font.status === "loaded").length;
+  });
+  assert.ok(fonts > 0);
 });

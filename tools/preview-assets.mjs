@@ -44,6 +44,18 @@ export async function prepareAssets(publicDir) {
   for (let i = 0; i < files.length; i += 6) {
     await Promise.all(files.slice(i, i + 6).map((file) => writeAsset(dir, file)));
   }
-  const imports = files.filter((f) => f.endsWith(".css")).map((f) => `@import "./${target(f)}";`);
+  const styles = files.filter((f) => f.endsWith(".css")).map(target);
+  const imports = styles.map((name) => `@import "./${name}";`);
   await writeFile(join(dir, "fonts.css"), imports.join("\n") + "\n");
+
+  const embedded = [];
+  for (const name of styles) {
+    let css = await readFile(join(dir, name), "utf8");
+    for (const [url, file] of css.matchAll(/url\("([\w-]+\.woff2)"\)/g)) {
+      const data = await readFile(join(dir, file), "base64");
+      css = css.replaceAll(url, `url("data:font/woff2;base64,${data}")`);
+    }
+    embedded.push(css);
+  }
+  await writeFile(join(dir, "embedded-fonts.css"), embedded.join("\n"));
 }

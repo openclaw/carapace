@@ -4,7 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="./webui/favicon.svg" />
-    <link rel="stylesheet" href="./webui/fonts.css" />
+    <script>
+      const fonts = document.createElement("link");
+      fonts.rel = "stylesheet";
+      fonts.href = new URLSearchParams(location.search).has("embedded")
+        ? "./webui/embedded-fonts.css"
+        : "./webui/fonts.css";
+      document.head.append(fonts);
+    </script>
     <title>Carapace</title>
   </head>
   <body>
