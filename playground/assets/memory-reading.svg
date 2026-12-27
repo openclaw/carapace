@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 105" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="--lob-shell: #ff4f40; --lob-claw: #ff775f; --lob-blink-delay: 3.2s; --lob-breathe-delay: -1s; --lob-claw-l: 1; --lob-claw-r: 1;"><g class="">
+<g class="lob-antennae" stroke="rgb(255, 79, 64)" stroke-width="4" stroke-linecap="round" fill="none">
+  <path d="M46 14 Q36 8 34 18"/>
+  <path d="M74 14 Q84 8 86 18"/>
+</g>
+<g class="lob-claw lob-claw--l"><path d="M20 42 C5 37 0 47 5 57 C10 67 20 62 25 52 C28 45 25 42 20 42 Z" fill="rgb(255, 119, 95)"/></g><g class="lob-claw lob-claw--r"><path d="M100 42 C115 37 120 47 115 57 C110 67 100 62 95 52 C92 45 95 42 100 42 Z" fill="rgb(255, 119, 95)"/></g><path class="lob-standard-dome" d="M60 8 C32 8 16 32 16 52 C16 72 30 90 44 95 L44 104 L54 104 L54 96 C58 97.5 62 97.5 66 96 L66 104 L76 104 L76 95 C90 90 104 72 104 52 C104 32 88 8 60 8 Z" fill="rgb(255, 79, 64)"/><ellipse cx="48" cy="28" rx="20" ry="11" fill="#ffffff" opacity="0.1"/><g class="lob-eye-open"><circle cx="45" cy="32" r="5.5" fill="#0a1014"/><circle cx="75" cy="32" r="5.5" fill="#0a1014"/><circle cx="46.5" cy="30.5" r="2.2" fill="rgb(0, 229, 204)"/><circle cx="76.5" cy="30.5" r="2.2" fill="rgb(0, 229, 204)"/></g><g class="lob-eye-closed" fill="none" stroke="#0a1014" stroke-linecap="round" stroke-width="3" style="display: none;"><path d="M39 33 Q45 28 51 33"/><path d="M69 33 Q75 28 81 33"/></g>
+<g>
+  <path d="M28 27 Q60 14 92 22" stroke="#101820" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="75" cy="32" r="9" fill="#101820"/>
+</g>
+<g class="lob-reading-book" transform="translate(0 2)">
+  <path d="M25 62 Q43 56 59 66 L59 92 Q43 82 25 86 Z M61 66 Q77 56 95 62 L95 86 Q77 82 61 92 Z" fill="rgb(255, 119, 95)" stroke="color(srgb 0.73098 0.353569 0.290196)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M29 62 Q44 58 59 68 L59 88 Q44 79 29 82 Z" fill="#fffaf0"/>
+  <path d="M61 68 Q76 58 91 62 L91 82 Q76 79 61 88 Z" fill="#fffaf0"/>
+  <path d="M60 67 L60 89" stroke="#d7cfc0" stroke-width="1.5"/>
+  <g stroke="#b8b0a3" stroke-width="1.25" stroke-linecap="round" opacity="0.58">
+    <path d="M34 67 L51 71"/>
+    <path d="M34 72 L50 75"/>
+    <path d="M67 71 L85 67"/>
+    <path d="M68 76 L85 72"/>
+    <path d="M70 80 L83 77"/>
+  </g>
+  <path class="lob-reading-book__page-glow" d="M31 62 Q45 59 57 68 L57 72 Q44 65 31 67 Z" fill="#ffffff" opacity="0"/>
+</g>
+</g></svg>
