@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import solid from "@solidjs/vite-plugin";
 import ts from "typescript";
 import { build } from "vite";
+import { foundations } from "./foundations.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const index = ts.createSourceFile(
@@ -34,3 +35,8 @@ await build({
     },
   },
 });
+
+const { css, tokens } = foundations();
+const dist = new URL("../dist/solid/", import.meta.url);
+writeFileSync(new URL("foundations.css", dist), css);
+writeFileSync(new URL("tokens.json", dist), JSON.stringify(tokens, null, 2) + "\n");
