@@ -1,0 +1,179 @@
+.shell--mobile-nav.shell--floating-header {
+  --floating-header-control: 45px;
+
+  & .topnav-shell {
+    position: relative;
+    display: grid;
+    --floating-header-pill-button: clamp(30px, calc((100vw - 139px) / 6), 39px);
+    grid-template-columns:
+      minmax(max-content, 1fr) minmax(0, auto)
+      minmax(calc(3 * var(--floating-header-pill-button) + 6px), 1fr);
+    gap: 6px;
+    min-height: var(--floating-header-control);
+  }
+
+  & .topbar-page-title {
+    grid-column: 2;
+    justify-self: center;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text-strong);
+    font: 600 16px / 20px var(--font-body);
+    font-size: clamp(15px, 4.6vw, 16px);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .content .content-header .page-title,
+  & .content openclaw-plugin-page .plugin-page-title,
+  & .content .ocid-access .plugin-page-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  & .content .content-header:has(> .page-title:only-child, > :only-child > .page-title:only-child) {
+    padding-block: 0;
+
+    & + * {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (max-width: 768px), (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+
+  .card {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 13px;
+  }
+
+  .stat {
+    padding: 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  main.content:where(.content--logs-page) > openclaw-router-outlet,
+  .content openclaw-logs-page,
+  .content .settings-workspace--fill-height,
+  .content .settings-workspace--fill-height > .settings-workspace__body,
+  .content .settings-workspace--fill-height .logs-card {
+    display: block;
+    height: auto;
+    min-height: 0;
+    flex: initial;
+    overflow-y: visible;
+  }
+
+  .content .settings-workspace--fill-height .log-stream {
+    flex: none;
+    min-height: 200px;
+    max-height: 380px;
+  }
+
+  .code-block {
+    padding: 8px;
+    border-radius: var(--radius-md);
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .field input,
+  .field textarea,
+  .field select {
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .nav-item {
+    padding: 6px 8px;
+    font-size: var(--control-ui-text-sm);
+  }
+
+  .card {
+    padding: 10px;
+  }
+
+  .stat {
+    padding: 8px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .session-menu__panel {
+    --menu-item-height: 40px;
+    --menu-padding: 3px;
+  }
+
+  .session-menu .session-menu__separator {
+    margin-block: 2px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .data-table-pagination {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .data-table-pagination__controls {
+    justify-content: center;
+  }
+
+  .data-table-search input {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .data-table th,
+  .data-table td {
+    padding: 6px 4px;
+  }
+}
