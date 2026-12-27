@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
 type PackageJson = {
-  exports?: Record<string, string>;
+  exports?: Record<string, string | { types: string; default: string }>;
   files?: string[];
   homepage?: string;
   name?: string;
@@ -31,9 +31,14 @@ if (packageJson.private !== true) {
   throw new Error("The Git-only package must remain private to prevent accidental npm publishing");
 }
 
+const entryFiles = new Set<string>();
 for (const [specifier, target] of Object.entries(packageJson.exports ?? {})) {
-  if (!existsSync(target)) {
-    throw new Error(`Package export ${specifier} points to missing file ${target}`);
+  const entries = typeof target === "string" ? [target] : [target.types, target.default];
+  for (const entry of entries) {
+    if (!entry || !existsSync(entry)) {
+      throw new Error(`Package export ${specifier} points to missing file ${entry}`);
+    }
+    entryFiles.add(entry.replace(/^\.\//, ""));
   }
 }
 
@@ -48,7 +53,14 @@ if (result.exitCode !== 0) {
 }
 
 const output = new TextDecoder().decode(result.stdout);
+const packed = new Set(
+  output.split(/\r?\n/).flatMap((line) => {
+    const path = /^packed\s+\S+\s+(.+)$/.exec(line.trim())?.[1];
+    return path ? [path] : [];
+  }),
+);
 for (const required of [
+  ...entryFiles,
   "styles/styles.css",
   "styles/tokens.css",
   "styles/themes.css",
@@ -66,7 +78,7 @@ for (const required of [
   "styles/compat/clawhub.css",
   "js/charts.js",
 ]) {
-  if (!output.includes(required)) {
+  if (!packed.has(required)) {
     throw new Error(`Packed package is missing ${required}`);
   }
 }
