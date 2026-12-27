@@ -62,7 +62,10 @@
     "release:check": "bun scripts/check-release-version.ts",
     "build:settings-row": "node tools/build-settings-row.mjs && tsc -p tsconfig.settings-row.json",
     "typecheck": "tsc --noEmit",
-    "build:library": "node tools/build-library.mjs && tsc -p tsconfig.library.json"
+    "build:library": "node tools/build-library.mjs && tsc -p tsconfig.library.json",
+    "playground:build": "bun run build:library && node tools/playground.mjs",
+    "playground:dev": "bun run build:library && node tools/playground.mjs --dev",
+    "test:browser": "bun run playground:build && node --test tests/playground.browser.mjs"
   },
   "devDependencies": {
     "@openclaw/libterminal": "0.5.1",
@@ -77,6 +80,7 @@
     "ghostty-web": "0.4.0",
     "lightningcss": "1.33.0",
     "lucide": "1.96.0",
+    "playwright": "1.64.1",
     "postcss": "8.5.35",
     "react": "19.3.1",
     "react-dom": "19.3.1",
