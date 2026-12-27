@@ -31,7 +31,6 @@ import { useMenuMachine } from "./solid/menu-machine.ts";
 import { MenuNavigationError } from "./solid/menu-navigation-error.tsx";
 import { useOverlayControl } from "./solid/overlay-control.ts";
 import { createPhoneSheetLayout } from "./solid/phone-sheet-layout.ts";
-import "./solid/overlay.css";
 
 type Section<Option> = { group?: PickerGroup; options: Option[]; expanded: boolean };
 const PickerWindow = lazy(() => import("./select-picker-window.tsx"));

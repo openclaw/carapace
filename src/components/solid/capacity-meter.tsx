@@ -1,5 +1,4 @@
 import { Repeat, Show } from "solid-js";
-import "../../styles/capacity-meter.css";
 
 type CapacityMeterProps = {
   label: string;

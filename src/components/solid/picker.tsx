@@ -1,6 +1,5 @@
 import { PickerContent } from "../select-picker-view.tsx";
 import type { PickerOption, PickerParams } from "../select-picker-types.ts";
-import "../../styles/select-picker.css";
 export type { PickerOption, PickerParams } from "../select-picker-types.ts";
 export function Picker<T extends PickerOption>(props: PickerParams<T>) {
   let host!: HTMLElement;

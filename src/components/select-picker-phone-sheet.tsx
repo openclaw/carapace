@@ -1,6 +1,5 @@
 import { onSettled } from "solid-js";
 import { IconButton } from "./solid/icon-button.tsx";
-import "./solid/phone-sheet-surface.css";
 
 export default function PickerPhoneSheetChrome(props: {
   surface: () => HTMLElement;

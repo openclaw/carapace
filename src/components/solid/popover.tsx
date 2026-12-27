@@ -6,7 +6,6 @@ import { createOverlay, type Overlay } from "../overlay-lifecycle.ts";
 import { useOverlayControl } from "./overlay-control.ts";
 import { retainShadowStyles } from "./shadow-styles.ts";
 import overlayStyles from "./overlay-shadow.css?inline";
-import "./overlay.css";
 
 export interface PopoverHandle {
   readonly overlay: Overlay;

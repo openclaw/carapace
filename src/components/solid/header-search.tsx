@@ -6,7 +6,6 @@ import { listen } from "../../lib/reactive/listener.ts";
 import { nativeListener } from "../../lib/solid-native-listener.ts";
 import { registryFor } from "../overlay-registry.ts";
 import { Icon } from "./icon.tsx";
-import "./overlay.css";
 
 type HeaderSearchFieldProps = {
   label: string;
