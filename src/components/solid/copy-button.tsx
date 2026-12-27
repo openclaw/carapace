@@ -4,7 +4,6 @@ import { nativeListener } from "../../lib/solid-native-listener.ts";
 import { handleCopyButton } from "../copy-button-state.ts";
 import { Icon } from "./icon.tsx";
 import "../tooltip.ts";
-import "../../styles/copy-button.css";
 
 export function CopyButton(props: {
   text: string;

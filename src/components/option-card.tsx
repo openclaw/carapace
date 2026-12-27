@@ -1,7 +1,6 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { elementRef } from "../lib/reactive/element-ref.ts";
 import { createPendingFocus } from "../lib/reactive/pending-focus.ts";
-import "../styles/option-card.css";
 import { nextRadio } from "./solid/radio-navigation.ts";
 
 type OptionCardOption = {

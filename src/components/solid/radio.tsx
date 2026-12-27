@@ -1,5 +1,4 @@
 import type { JSX } from "@solidjs/web";
-import "./radio.css";
 
 export function RadioMark(props: { checked?: boolean; disabled?: boolean; class?: string }) {
   return (

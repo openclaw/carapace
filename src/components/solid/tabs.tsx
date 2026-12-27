@@ -3,7 +3,6 @@ import { For } from "solid-js";
 import { createShadowStyles } from "../../lib/reactive/shadow-styles.ts";
 import { createTabList, type TabsOptions } from "../../lib/tabs.ts";
 import tabsStyles from "../../styles/tabs.css?inline";
-import "../../styles/tabs.css";
 
 type TabOption = {
   value: string;

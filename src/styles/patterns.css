@@ -1,0 +1,72 @@
+.cp-stack {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  & :is(p, figure, blockquote, h1, h2, h3, pre) {
+    margin: 0;
+  }
+  & small {
+    font-size: var(--control-ui-text-sm);
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  display: grid;
+  gap: var(--space-3, 12px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.cp-line,
+.cp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cp-line > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke-width: 1.65;
+}
+.session-row__actions .session-menu {
+  display: contents;
+}
+.session-row__actions .session-menu__panel {
+  line-height: 1.55;
+}
+button.context-ring {
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chat-controls__effort-trigger > .oc-menu-item__label {
+  display: contents;
+}
+
+@container chat-composer (max-width:560px) {
+  .agent-chat__input--mobile-toolbar
+    .chat-controls__effort-trigger
+    > .oc-menu-item__label
+    > .chat-controls__inline-select-label {
+    display: none;
+  }
+}
+.worktree-row .session-row__facts:focus-within {
+  mask-image: none;
+}
+.worktree-row .session-row__facts:focus-within > :not(:focus-within) {
+  display: none;
+}
+.worktree-row .session-row__facts:focus-within .worktree-row__owner {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.agent-chat__input .chat-controls__effort-trigger .chat-controls__inline-select-chevron {
+  margin-inline-end: var(--chat-composer-chip-glyph-pull, 0px);
+}
+.chat-controls__model-settings
+  button.chat-controls__inline-select-trigger:not([data-chat-model-setup]) {
+  text-align: start;
+}
