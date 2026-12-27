@@ -8,7 +8,7 @@ import { prepareAssets } from "./preview-assets.mjs";
 const dev = process.argv.includes("--dev");
 const publicDir = resolve("dist/playground-assets");
 const outDir = resolve("dist/preview");
-const assets = resolve("preview/public");
+const assets = resolve("playground/public");
 const id = "virtual:carapace-contracts";
 const pages = { index: "app", screens: "screens/main", canvas: "canvas" };
 
@@ -33,17 +33,12 @@ function config() {
       },
     ],
     resolve: {
-      alias: [
-        {
-          find: "@openclaw/carapace/styles.css",
-          replacement: resolve(dev ? "src/styles.css" : "dist/solid/styles.css"),
-        },
-        { find: "@openclaw/carapace/tokens", replacement: resolve("dist/solid/tokens.json") },
-        {
-          find: "@openclaw/carapace",
-          replacement: resolve(dev ? "src/index.ts" : "dist/solid/index.js"),
-        },
-      ],
+      alias: dev
+        ? [
+            { find: "@openclaw/carapace/styles.css", replacement: resolve("src/styles.css") },
+            { find: /^@openclaw\/carapace$/, replacement: resolve("src/index.ts") },
+          ]
+        : [],
     },
   };
 }

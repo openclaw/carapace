@@ -28,7 +28,7 @@ if (!packageJson.version) {
   throw new Error("Missing package version");
 }
 if (packageJson.private !== true) {
-  throw new Error("The Git-only package must remain private to prevent accidental npm publishing");
+  throw new Error("The GitHub release package must remain private to prevent accidental npm publishing");
 }
 
 const entryFiles = new Set<string>();
@@ -59,36 +59,28 @@ const packed = new Set(
     return path ? [path] : [];
   }),
 );
-for (const required of [
-  ...entryFiles,
-  "styles/styles.css",
-  "styles/tokens.css",
-  "styles/themes.css",
-  "styles/themes/product.css",
-  "styles/typography.css",
-  "styles/base.css",
-  "styles/components.css",
-  "styles/candidate/controls.css",
-  "styles/candidate/feedback.css",
-  "styles/candidate/data.css",
-  "styles/candidate/application.css",
-  "styles/candidate/agent.css",
-  "styles/candidate/embed.css",
-  "styles/tailwind.css",
-  "styles/compat/clawhub.css",
-  "js/charts.js",
-]) {
-  if (!packed.has(required)) {
-    throw new Error(`Packed package is missing ${required}`);
+const required = new Set([
+  "LICENSE",
+  "README.md",
+  "package.json",
+  "licenses/OpenClaw.txt",
+  "licenses/Lucide.txt",
+  "src/styles/settings-row.css",
+  "src/styles/settings-controls.css",
+]);
+for (const file of new Bun.Glob("dist/solid/**/*").scanSync({ onlyFiles: true })) {
+  required.add(file);
+  if (file.endsWith(".js") && !file.startsWith("dist/solid/chunks/")) {
+    if (!entryFiles.has(file) || !entryFiles.has(file.replace(/\.js$/, ".d.ts"))) {
+      throw new Error(`Missing typed package export for ${file}`);
+    }
   }
 }
-
-if (output.includes("preview/lab.css")) {
-  throw new Error("Packed package must not include preview-only Lab CSS");
+for (const file of [...required, ...entryFiles]) {
+  if (!packed.has(file)) throw new Error(`Packed package is missing ${file}`);
 }
-
-if (output.includes("brand-kit/")) {
-  throw new Error("Packed package must not include the reference-only brand kit");
+for (const file of packed) {
+  if (!required.has(file)) throw new Error(`Unexpected file in the component package: ${file}`);
 }
 
 console.log(`Package exports and packed contents are valid for ${packageJson.version}`);

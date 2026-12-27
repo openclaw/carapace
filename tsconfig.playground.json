@@ -1,10 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "paths": {
-      "@openclaw/carapace": ["./dist/solid/index.d.ts"],
-      "@openclaw/carapace/tokens": ["./dist/solid/tokens.json"]
-    },
     "noUnusedLocals": true,
     "skipLibCheck": false
   },
