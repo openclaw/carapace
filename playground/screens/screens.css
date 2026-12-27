@@ -1,0 +1,528 @@
+@import "./receipt.css";
+
+#root {
+  height: 100dvh;
+}
+.screen-shell {
+  --shell-sidebar-footer-height: 53px;
+  --shell-topbar-height: 44px;
+  --shell-divider-size: 1px;
+  --resize-handle-rest-color: var(--border);
+  display: flex;
+  height: 100%;
+  isolation: isolate;
+  color: var(--text);
+  background: var(--bg-content, var(--bg));
+}
+.screen-shell button {
+  cursor: pointer;
+}
+.screen-shell button:disabled {
+  cursor: default;
+}
+.screen-side {
+  min-width: 0;
+  width: 310px;
+  display: flex;
+  background: var(--bg);
+  border-inline-end: 1px solid var(--border);
+  flex: none;
+}
+.screen-side .sidebar-rail {
+  padding-block-start: 4px;
+  border-inline-end-color: transparent;
+}
+.screen-shell--compact:not(.shell--mobile-nav) .screen-side {
+  width: 52px;
+}
+.screen-side .screen-profile,
+.screen-side .screen-agent {
+  border: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+  border-radius: var(--radius-full);
+  height: 36px;
+  width: 36px;
+  background: transparent;
+}
+.screen-side .screen-profile {
+  background: var(--avatar-bg, var(--accent));
+  color: var(--accent-foreground);
+  height: 30px;
+  width: 30px;
+  font-weight: 600;
+  position: relative;
+  font-size: 12px;
+}
+.screen-side .screen-profile::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.screen-side .screen-agent > .identity-avatar--agent {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-hover);
+  font-size: 19px;
+}
+.screen-side :is(.screen-agent, .screen-profile):hover {
+  box-shadow: 0 0 0 3px var(--bg-hover);
+}
+.screen-side .settings-sidebar__item {
+  font-family: inherit;
+  width: 100%;
+  border: 0;
+  text-align: start;
+  background: transparent;
+}
+.screen-side .settings-sidebar__item:disabled {
+  opacity: 0.8;
+  color: var(--muted-strong);
+}
+.screen-side .settings-sidebar__item--active {
+  background: var(--bg-hover);
+}
+.screen-side .settings-sidebar__nav {
+  scrollbar-width: thin;
+}
+.screen-side .settings-sidebar__back {
+  display: flex;
+}
+.screen-recents,
+.screen-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.screen-recents {
+  background: var(--bg);
+  overflow: hidden;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+.screen-recent-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 44px;
+  flex: none;
+  padding-inline: 12px 16px;
+}
+.screen-recent-head .screen-owners,
+.screen-recent,
+.screen-group-label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  width: 100%;
+}
+.screen-recent-head .screen-owners {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 550;
+  width: max-content;
+  margin-inline-end: auto;
+}
+.screen-owners svg,
+.screen-group-label svg {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+  flex: none;
+}
+.screen-recent-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 10px 24px;
+  scrollbar-width: thin;
+}
+.screen-sidebar-group + .screen-sidebar-group {
+  margin-top: 20px;
+}
+.screen-group-label {
+  color: var(--muted);
+  padding: 9px 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  font-weight: 650;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.screen-recent {
+  gap: 8px;
+  padding: 6px 10px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+.screen-recent-head .screen-add,
+.screen-recent:hover,
+.screen-group-label:hover,
+.screen-recent-head .screen-owners:hover,
+.screen-recent-head [aria-pressed="true"] {
+  background: var(--bg-hover);
+}
+.screen-recent[aria-current="page"] {
+  background: var(--bg-hover);
+  color: var(--text-strong);
+}
+.screen-recent-avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  font-size: 10px;
+}
+.screen-recent-avatar > .identity-avatar--agent {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-muted);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.screen-recent-avatar i {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.screen-recent-text {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.screen-recent-text :is(span, small),
+.screen-title,
+.screen-top-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.screen-recent small {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.screen-body > .content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px 32px;
+  overscroll-behavior: contain;
+}
+.screen-body > .content--chat {
+  padding: 0;
+  overflow: hidden;
+}
+.screen-body > .content--settings-page {
+  padding: 44px 64px 72px;
+}
+.screen-body openclaw-sessions-page,
+.screen-load {
+  display: block;
+  width: 100%;
+  max-width: 888px;
+  margin-inline: auto;
+}
+.screen-body .settings-workspace {
+  margin-inline: auto;
+}
+.screen-body .screen-labs .settings-stack:has(.settings-save-indicator--failure) {
+  padding-bottom: 145px;
+}
+.screen-labs .settings-save-status {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  z-index: 3;
+}
+.screen-load {
+  padding-top: 24px;
+}
+.screen-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px 0 20px;
+}
+.screen-top-title,
+.screen-title {
+  font-weight: 550;
+  color: var(--text-strong);
+}
+.screen-top-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-inline: auto;
+}
+.screen-top-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.screen-tools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-inline-start: auto;
+  flex: none;
+}
+.screen-top .screen-tools button,
+.screen-top .screen-toggle {
+  color: var(--muted-strong);
+}
+.screen-top .screen-new {
+  color: var(--accent-foreground);
+  background: var(--accent);
+}
+.screen-options {
+  display: grid;
+  gap: var(--space-2);
+}
+.screen-options .btn {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: start;
+}
+.screen-document {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font: var(--control-ui-text-sm)/1.7 var(--mono);
+  overflow-wrap: anywhere;
+}
+.screen-body .chat-result,
+.screen-body .chat-reply-preview {
+  padding: 8px 16px;
+  max-width: var(--chat-thread-max-width);
+  width: 100%;
+  margin-inline: auto;
+  align-self: center;
+}
+.screen-body .chat-reply-preview {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+.screen-drawer {
+  position: fixed;
+  inset: 8px auto 8px 0;
+  margin: 0;
+  background: var(--bg);
+  padding: 0;
+  height: calc(100dvh - 16px);
+  width: min(336px, calc(100vw - 42px));
+  max-height: none;
+  border: 0;
+  color: var(--text);
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  overflow: hidden;
+  box-shadow: var(--menu-shadow);
+}
+.screen-drawer::backdrop {
+  background: color-mix(in srgb, black 28%, transparent);
+}
+.screen-drawer .screen-side {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.screen-dismiss {
+  position: absolute;
+  top: 0;
+  left: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+}
+.screen-dismiss:focus-visible {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  top: 8px;
+  left: 12px;
+  padding: 12px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  z-index: 5;
+}
+@media (max-width: 900px) {
+  .screen-top {
+    height: 58px;
+    padding: 0 12px;
+    background: var(--bg);
+  }
+  .screen-top:not(.screen-top--chat) {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+  }
+  .screen-top--chat {
+    height: 54px;
+  }
+  .screen-top .screen-toggle,
+  .screen-top .screen-tools {
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-hover);
+    min-height: 40px;
+  }
+  .screen-top .screen-toggle {
+    width: 40px;
+  }
+  .screen-top .screen-tools {
+    padding-inline: 4px;
+  }
+  .screen-top:not(.screen-top--chat) .screen-tools {
+    background: none;
+    border: none;
+    gap: 7px;
+    padding: 0;
+  }
+  .screen-top:not(.screen-top--chat) .screen-tools button {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+  }
+  .screen-top:not(.screen-top--chat) .screen-tools .screen-new {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .screen-body > .content--settings-page {
+    padding: 24px 24px 32px;
+  }
+  .screen-body .content--settings-page .screen-labs :is(.content-header, .settings-page) {
+    padding-inline: 0;
+    max-width: none;
+  }
+  .screen-labs .page-title {
+    font-size: 26px;
+  }
+  .screen-body > .content--chat,
+  .screen-top--chat {
+    background: var(--bg);
+  }
+}
+@media (max-width: 640px) {
+  .screen-top {
+    height: 64px;
+    padding: 8px 12px 11px;
+    background: var(--bg-content);
+  }
+  .screen-top--chat {
+    height: 54px;
+    padding: 8px 12px 1px;
+    background: var(--bg);
+  }
+  .screen-title,
+  .screen-top-title {
+    font-size: 16px;
+  }
+  .screen-top .screen-tools,
+  .screen-top .screen-toggle {
+    min-height: 45px;
+  }
+  .screen-top .screen-toggle {
+    width: 45px;
+  }
+  .screen-top:not(.screen-top--chat) .screen-tools {
+    gap: 1px;
+    padding-inline: 3px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-hover);
+  }
+  .screen-top:not(.screen-top--chat) .screen-tools button {
+    border-radius: 50%;
+    background: none;
+    width: 37px;
+    height: 37px;
+    color: var(--text);
+  }
+  .screen-top:not(.screen-top--chat) .screen-tools .screen-new {
+    background: none;
+    color: var(--text);
+  }
+  .screen-body > .content:not(.content--chat) {
+    padding: 0 12px 16px;
+  }
+  .screen-body openclaw-sessions-page .settings-page {
+    padding-inline: 0;
+  }
+  .screen-body openclaw-sessions-page .content-header.hub-page-header--stacked {
+    padding: var(--space-2) 0 0;
+  }
+  .screen-body openclaw-sessions-page .hub-page-header__tabs > .hub-tabs {
+    gap: 0;
+  }
+}
+
+.screen-file {
+  min-width: 0;
+  width: min(41vw, 448px);
+  overflow: auto;
+  background: var(--bg-content);
+  border-inline-start: 1px solid var(--border);
+}
+.screen-file .rail-header {
+  padding-inline: var(--space-4);
+}
+.screen-file .screen-document {
+  padding: var(--space-4);
+}
+@media (min-width: 901px) and (max-width: 1179px) {
+  .screen-shell:has(.screen-file) .screen-side {
+    width: 52px;
+  }
+  .screen-shell:has(.screen-file) .screen-recents {
+    display: none;
+  }
+}
+
+.screen-labs {
+  display: block;
+}
+@media (min-width: 1121px) {
+  .content--chat.content--workbench .chat {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+@media (max-width: 768px), (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+  .shell--mobile-nav .content--chat .chat.chat {
+    border-radius: 0;
+  }
+}
