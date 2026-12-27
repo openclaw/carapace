@@ -1,7 +1,7 @@
 {
   "name": "@openclaw/carapace",
   "version": "0.7.1",
-  "description": "Carapace: canonical web design tokens, styles, and agent guidance for OpenClaw.",
+  "description": "The OpenClaw Control UI design system, Solid components and WebUI patterns.",
   "license": "MIT",
   "type": "module",
   "private": true,
@@ -10,82 +10,298 @@
     "url": "https://github.com/openclaw/carapace.git"
   },
   "homepage": "https://carapace.design/",
-  "sideEffects": [
-    "**/*.css"
-  ],
   "files": [
-    "styles",
-    "js",
+    "dist/solid",
+    "src/styles/settings-controls.css",
+    "src/styles/settings-row.css",
     "README.md",
     "LICENSE",
-    "licenses",
-    "dist/settings-row",
-    "src/styles/settings-controls.css",
-    "src/styles/settings-row.css"
+    "licenses"
   ],
+  "types": "./dist/solid/index.d.ts",
   "exports": {
-    ".": "./styles/styles.css",
-    "./styles.css": "./styles/styles.css",
-    "./tokens.css": "./styles/tokens.css",
-    "./themes.css": "./styles/themes.css",
-    "./themes/product.css": "./styles/themes/product.css",
-    "./typography.css": "./styles/typography.css",
-    "./base.css": "./styles/base.css",
-    "./components.css": "./styles/components.css",
-    "./candidate/controls.css": "./styles/candidate/controls.css",
-    "./candidate/feedback.css": "./styles/candidate/feedback.css",
-    "./candidate/data.css": "./styles/candidate/data.css",
-    "./candidate/application.css": "./styles/candidate/application.css",
-    "./candidate/agent.css": "./styles/candidate/agent.css",
-    "./candidate/embed.css": "./styles/candidate/embed.css",
-    "./tailwind.css": "./styles/tailwind.css",
-    "./compat/clawhub.css": "./styles/compat/clawhub.css",
-    "./package.json": "./package.json",
-    "./charts.js": "./js/charts.js",
-    "./settings-row": {
-      "types": "./dist/settings-row/types/settings-row.d.ts",
-      "default": "./dist/settings-row/index.js"
+    ".": {
+      "types": "./dist/solid/index.d.ts",
+      "default": "./dist/solid/index.js"
     },
+    "./styles.css": "./dist/solid/styles.css",
+    "./foundations.css": "./dist/solid/foundations.css",
+    "./tokens": "./dist/solid/tokens.json",
+    "./settings-row.css": "./src/styles/settings-row.css",
     "./settings-controls.css": "./src/styles/settings-controls.css",
-    "./settings-row.css": "./src/styles/settings-row.css"
+    "./package.json": "./package.json",
+    "./accent": {
+      "types": "./dist/solid/foundations/accent.d.ts",
+      "default": "./dist/solid/foundations/accent.js"
+    },
+    "./agent-avatar": {
+      "types": "./dist/solid/components/agent-avatar.d.ts",
+      "default": "./dist/solid/components/agent-avatar.js"
+    },
+    "./agent-select": {
+      "types": "./dist/solid/components/agent-select.d.ts",
+      "default": "./dist/solid/components/agent-select.js"
+    },
+    "./attachment": {
+      "types": "./dist/solid/patterns/attachment.d.ts",
+      "default": "./dist/solid/patterns/attachment.js"
+    },
+    "./avatar": {
+      "types": "./dist/solid/components/avatar.d.ts",
+      "default": "./dist/solid/components/avatar.js"
+    },
+    "./button": {
+      "types": "./dist/solid/components/button.d.ts",
+      "default": "./dist/solid/components/button.js"
+    },
+    "./capacity-meter": {
+      "types": "./dist/solid/components/solid/capacity-meter.d.ts",
+      "default": "./dist/solid/components/solid/capacity-meter.js"
+    },
+    "./catalog": {
+      "types": "./dist/solid/patterns/catalog.d.ts",
+      "default": "./dist/solid/patterns/catalog.js"
+    },
+    "./chat-activity": {
+      "types": "./dist/solid/patterns/chat-activity.d.ts",
+      "default": "./dist/solid/patterns/chat-activity.js"
+    },
+    "./checkbox": {
+      "types": "./dist/solid/components/solid/checkbox.d.ts",
+      "default": "./dist/solid/components/solid/checkbox.js"
+    },
+    "./collections": {
+      "types": "./dist/solid/patterns/collections.d.ts",
+      "default": "./dist/solid/patterns/collections.js"
+    },
+    "./composer": {
+      "types": "./dist/solid/patterns/composer.d.ts",
+      "default": "./dist/solid/patterns/composer.js"
+    },
+    "./connection": {
+      "types": "./dist/solid/patterns/connection.d.ts",
+      "default": "./dist/solid/patterns/connection.js"
+    },
+    "./copy-button": {
+      "types": "./dist/solid/components/solid/copy-button.d.ts",
+      "default": "./dist/solid/components/solid/copy-button.js"
+    },
+    "./dialog": {
+      "types": "./dist/solid/components/dialog.d.ts",
+      "default": "./dist/solid/components/dialog.js"
+    },
+    "./dialog-header": {
+      "types": "./dist/solid/components/solid/dialog-header.d.ts",
+      "default": "./dist/solid/components/solid/dialog-header.js"
+    },
+    "./feedback": {
+      "types": "./dist/solid/components/feedback.d.ts",
+      "default": "./dist/solid/components/feedback.js"
+    },
+    "./field": {
+      "types": "./dist/solid/components/field.d.ts",
+      "default": "./dist/solid/components/field.js"
+    },
+    "./header-search": {
+      "types": "./dist/solid/components/solid/header-search.d.ts",
+      "default": "./dist/solid/components/solid/header-search.js"
+    },
+    "./icon": {
+      "types": "./dist/solid/components/solid/icon.d.ts",
+      "default": "./dist/solid/components/solid/icon.js"
+    },
+    "./icon-button": {
+      "types": "./dist/solid/components/solid/icon-button.d.ts",
+      "default": "./dist/solid/components/solid/icon-button.js"
+    },
+    "./inline-alert": {
+      "types": "./dist/solid/components/solid/inline-alert.d.ts",
+      "default": "./dist/solid/components/solid/inline-alert.js"
+    },
+    "./kbd": {
+      "types": "./dist/solid/components/solid/kbd.d.ts",
+      "default": "./dist/solid/components/solid/kbd.js"
+    },
+    "./logs": {
+      "types": "./dist/solid/patterns/logs.d.ts",
+      "default": "./dist/solid/patterns/logs.js"
+    },
+    "./menu": {
+      "types": "./dist/solid/components/solid/menu.d.ts",
+      "default": "./dist/solid/components/solid/menu.js"
+    },
+    "./menu-heading": {
+      "types": "./dist/solid/components/solid/menu-heading.d.ts",
+      "default": "./dist/solid/components/solid/menu-heading.js"
+    },
+    "./model-picker": {
+      "types": "./dist/solid/patterns/model-picker.d.ts",
+      "default": "./dist/solid/patterns/model-picker.js"
+    },
+    "./option-card": {
+      "types": "./dist/solid/components/option-card.d.ts",
+      "default": "./dist/solid/components/option-card.js"
+    },
+    "./panel-empty-state": {
+      "types": "./dist/solid/components/solid/panel-empty-state.d.ts",
+      "default": "./dist/solid/components/solid/panel-empty-state.js"
+    },
+    "./panel-icon-button": {
+      "types": "./dist/solid/components/solid/panel-icon-button.d.ts",
+      "default": "./dist/solid/components/solid/panel-icon-button.js"
+    },
+    "./panel-loading-skeleton": {
+      "types": "./dist/solid/components/solid/panel-loading-skeleton.d.ts",
+      "default": "./dist/solid/components/solid/panel-loading-skeleton.js"
+    },
+    "./phone-sheet": {
+      "types": "./dist/solid/components/solid/phone-sheet.d.ts",
+      "default": "./dist/solid/components/solid/phone-sheet.js"
+    },
+    "./picker": {
+      "types": "./dist/solid/components/solid/picker.d.ts",
+      "default": "./dist/solid/components/solid/picker.js"
+    },
+    "./popover": {
+      "types": "./dist/solid/components/solid/popover.d.ts",
+      "default": "./dist/solid/components/solid/popover.js"
+    },
+    "./projects": {
+      "types": "./dist/solid/patterns/projects.d.ts",
+      "default": "./dist/solid/patterns/projects.js"
+    },
+    "./radio": {
+      "types": "./dist/solid/components/solid/radio.d.ts",
+      "default": "./dist/solid/components/solid/radio.js"
+    },
+    "./refresh-button": {
+      "types": "./dist/solid/components/solid/refresh-button.d.ts",
+      "default": "./dist/solid/components/solid/refresh-button.js"
+    },
+    "./schedule": {
+      "types": "./dist/solid/patterns/schedule.d.ts",
+      "default": "./dist/solid/patterns/schedule.js"
+    },
+    "./services": {
+      "types": "./dist/solid/patterns/services.d.ts",
+      "default": "./dist/solid/patterns/services.js"
+    },
+    "./sessions": {
+      "types": "./dist/solid/patterns/sessions.d.ts",
+      "default": "./dist/solid/patterns/sessions.js"
+    },
+    "./settings-action-rows": {
+      "types": "./dist/solid/components/solid/settings-action-rows.d.ts",
+      "default": "./dist/solid/components/solid/settings-action-rows.js"
+    },
+    "./settings-disclosure": {
+      "types": "./dist/solid/components/solid/settings-disclosure.d.ts",
+      "default": "./dist/solid/components/solid/settings-disclosure.js"
+    },
+    "./settings-feedback": {
+      "types": "./dist/solid/components/solid/settings-feedback.d.ts",
+      "default": "./dist/solid/components/solid/settings-feedback.js"
+    },
+    "./settings-row": {
+      "types": "./dist/solid/components/solid/settings-row.d.ts",
+      "default": "./dist/solid/components/solid/settings-row.js"
+    },
+    "./settings-secret-input": {
+      "types": "./dist/solid/components/solid/settings-secret-input.d.ts",
+      "default": "./dist/solid/components/solid/settings-secret-input.js"
+    },
+    "./settings-section": {
+      "types": "./dist/solid/components/solid/settings-section.d.ts",
+      "default": "./dist/solid/components/solid/settings-section.js"
+    },
+    "./settings-section-help": {
+      "types": "./dist/solid/components/solid/settings-section-help.d.ts",
+      "default": "./dist/solid/components/solid/settings-section-help.js"
+    },
+    "./settings-segmented": {
+      "types": "./dist/solid/components/solid/settings-segmented.d.ts",
+      "default": "./dist/solid/components/solid/settings-segmented.js"
+    },
+    "./settings-select": {
+      "types": "./dist/solid/components/solid/settings-select.d.ts",
+      "default": "./dist/solid/components/solid/settings-select.js"
+    },
+    "./settings-workspace": {
+      "types": "./dist/solid/components/solid/settings-workspace.d.ts",
+      "default": "./dist/solid/components/solid/settings-workspace.js"
+    },
+    "./stroke-icon": {
+      "types": "./dist/solid/components/solid/stroke-icon.d.ts",
+      "default": "./dist/solid/components/solid/stroke-icon.js"
+    },
+    "./switch": {
+      "types": "./dist/solid/components/solid/switch.d.ts",
+      "default": "./dist/solid/components/solid/switch.js"
+    },
+    "./tabs": {
+      "types": "./dist/solid/components/solid/tabs.d.ts",
+      "default": "./dist/solid/components/solid/tabs.js"
+    },
+    "./theme-grid": {
+      "types": "./dist/solid/patterns/theme-grid.d.ts",
+      "default": "./dist/solid/patterns/theme-grid.js"
+    },
+    "./themes": {
+      "types": "./dist/solid/foundations/themes.d.ts",
+      "default": "./dist/solid/foundations/themes.js"
+    },
+    "./tooltip": {
+      "types": "./dist/solid/components/solid/tooltip.d.ts",
+      "default": "./dist/solid/components/solid/tooltip.js"
+    },
+    "./transcript": {
+      "types": "./dist/solid/patterns/transcript.d.ts",
+      "default": "./dist/solid/patterns/transcript.js"
+    },
+    "./usage": {
+      "types": "./dist/solid/patterns/usage.d.ts",
+      "default": "./dist/solid/patterns/usage.js"
+    },
+    "./workboard": {
+      "types": "./dist/solid/patterns/workboard.d.ts",
+      "default": "./dist/solid/patterns/workboard.js"
+    },
+    "./workshop": {
+      "types": "./dist/solid/patterns/workshop.d.ts",
+      "default": "./dist/solid/patterns/workshop.js"
+    }
   },
   "scripts": {
-    "check": "bun run test && bun run contract:check && bun run skills:check && bun run typecheck && bun run build:settings-row && bun run build:library && tsc -p tsconfig.playground.json && bun run pack:check",
-    "preview:build": "vite build --config preview/vite.config.ts",
-    "preview:dev": "vite --config preview/vite.config.ts --host 127.0.0.1 --port 4173",
-    "terminal-ui:capture": "node scripts/capture-terminal-ui.mjs",
-    "candidate:pack": "bun scripts/pack-candidate.ts",
+    "check": "bun run test && bun run skills:check && bun run typecheck && bun run build:library && tsc -p tsconfig.playground.json && bun run pack:check",
+    "build:library": "node tools/build-library.mjs && tsc -p tsconfig.library.json",
+    "preview:build": "bun run build:library && node tools/playground.mjs",
+    "preview:dev": "bun run build:library && node tools/playground.mjs --dev",
     "test": "bun test",
-    "contract:check": "bun scripts/check-contract.ts",
+    "test:browser": "bun run preview:build && node --test tests/playground.browser.mjs",
+    "typecheck": "tsc --noEmit",
     "skills:check": "bun scripts/validate-skills.ts",
     "pack:check": "bun scripts/check-package.ts",
-    "release:check": "bun scripts/check-release-version.ts",
-    "build:settings-row": "node tools/build-settings-row.mjs && tsc -p tsconfig.settings-row.json",
-    "typecheck": "tsc --noEmit",
-    "build:library": "node tools/build-library.mjs && tsc -p tsconfig.library.json",
-    "playground:build": "bun run build:library && node tools/playground.mjs",
-    "playground:dev": "bun run build:library && node tools/playground.mjs --dev",
-    "test:browser": "bun run playground:build && node --test tests/playground.browser.mjs"
+    "release:check": "bun scripts/check-release-version.ts"
+  },
+  "dependencies": {
+    "@tanstack/virtual-core": "3.19.2",
+    "@zag-js/menu": "2.0.0-next.7",
+    "@zag-js/rect-utils": "2.0.0-next.4",
+    "@zag-js/vanilla": "2.0.0-next.7"
+  },
+  "peerDependencies": {
+    "@solidjs/signals": "^2.0.5",
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
   },
   "devDependencies": {
-    "@openclaw/libterminal": "0.5.1",
     "@solidjs/compiler": "2.0.4",
     "@solidjs/signals": "2.0.5",
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.5",
-    "@tanstack/virtual-core": "3.19.2",
-    "@zag-js/menu": "2.0.0-next.7",
-    "@zag-js/rect-utils": "2.0.0-next.4",
-    "@zag-js/vanilla": "2.0.0-next.7",
-    "ghostty-web": "0.4.0",
-    "lightningcss": "1.33.0",
-    "lucide": "1.96.0",
     "playwright": "1.64.1",
     "postcss": "8.5.35",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
     "solid-js": "2.0.5",
-    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "8.4.5",
     "yaml": "2.9.1"
@@ -93,10 +309,5 @@
   "engines": {
     "bun": ">=1.4.4"
   },
-  "packageManager": "bun@1.5.0",
-  "peerDependencies": {
-    "@solidjs/signals": "^2.0.5",
-    "@solidjs/web": "^2.0.5",
-    "solid-js": "^2.0.5"
-  }
+  "packageManager": "bun@1.5.0"
 }

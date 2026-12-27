@@ -4,14 +4,7 @@ import { dirname, join, relative } from "node:path";
 import { parse } from "yaml";
 
 const root = process.cwd();
-const skillFiles = [
-  "openclaw-design/SKILL.md",
-  "openclaw-brand/SKILL.md",
-  "openclaw-carapace/SKILL.md",
-  "openclaw-design-system/SKILL.md",
-  "openclaw-marketing-pages/SKILL.md",
-  "openclaw-design-audit/SKILL.md",
-];
+const skillFiles = ["openclaw-brand/SKILL.md"];
 
 if (existsSync("SKILL.md")) {
   throw new Error(
@@ -52,19 +45,9 @@ for (const skillFile of skillFiles) {
 
     const resolved = join(root, dirname(skillFile), target);
     if (!existsSync(resolved)) {
-      throw new Error(
-        `${skillFile} links to missing reference ${relative(root, resolved)}`,
-      );
+      throw new Error(`${skillFile} links to missing reference ${relative(root, resolved)}`);
     }
   }
-
-}
-
-const rootSkill = await readFile("openclaw-design/SKILL.md", "utf8");
-if (/\]\(openclaw-[^)]+\/SKILL\.md\)/.test(rootSkill)) {
-  throw new Error(
-    "openclaw-design/SKILL.md must route by installed skill name, not source-repository sibling links",
-  );
 }
 
 console.log(`Validated ${skillFiles.length} skills`);

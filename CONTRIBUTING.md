@@ -1,7 +1,6 @@
 # Contributing to Carapace
 
-Thanks for helping improve the shared visual contract used across OpenClaw
-sites and products.
+Thanks for helping improve the OpenClaw Control UI design system.
 
 By participating, you agree to follow the
 [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as
@@ -13,8 +12,8 @@ described in [SECURITY.md](SECURITY.md).
 - Discuss new components, breaking token changes, or large architecture changes
   in an issue first.
 - Search existing issues and pull requests before opening a duplicate.
-- Keep consumer-specific components and layouts in the consumer repository
-  until at least two consumers share the same interface and behavior.
+- Keep live product operations in the host. Use local sample data to exercise
+  the same controls in the Playground.
 
 ## Development Setup
 
@@ -26,14 +25,15 @@ bun install --frozen-lockfile
 bun run check
 ```
 
-The preview declares `ghostty-web` directly because libterminal exposes its browser runtime as an optional peer.
+See [the Playground instructions](README.md#playground) for browser setup and the pinned WebUI assets.
 
 Use the smallest relevant command while iterating:
 
 ```bash
 bun run test
 bun run skills:check
-bun run pack:check
+bun run build:library && bun run pack:check
+bun run test:browser
 ```
 
 Do not replace Bun, regenerate `bun.lock` with another package manager, or edit
@@ -51,7 +51,7 @@ the dependency-lock test prevents installing incompatible variants together.
 - Use a conventional title such as `fix(tokens): preserve muted text contrast`.
 - Explain the problem, the chosen solution, and affected consumers.
 - Add or update tests for token, stylesheet, package, or skill contract changes.
-- Update the relevant skill reference when a public design rule changes.
+- Update the affected Playground examples and package guidance for changes to public behavior.
 - Do not add fonts, logos, screenshots, or other restricted binary assets.
 - Run `bun run check` and report the exact validation performed.
 - Resolve addressed review conversations before requesting another review.

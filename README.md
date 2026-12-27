@@ -1,100 +1,120 @@
 # Carapace
 
-[![CI](https://img.shields.io/github/actions/workflow/status/openclaw/carapace/ci.yml?branch=main&style=flat-square&label=ci)](https://github.com/openclaw/carapace/actions/workflows/ci.yml)
-[![GitHub release](https://img.shields.io/github/v/release/openclaw/carapace?style=flat-square)](https://github.com/openclaw/carapace/releases/latest)
-[![Bun](https://img.shields.io/badge/Bun-%E2%89%A51.4.4-fbf0df?style=flat-square&logo=bun&logoColor=black)](https://bun.sh/)
-[![License](https://img.shields.io/github/license/openclaw/carapace?style=flat-square)](LICENSE)
-[![Preview](https://img.shields.io/badge/preview-carapace.design-f5654a?style=flat-square)](https://carapace.design/)
-
-Carapace is the shared visual foundation for OpenClaw public sites and products. It provides framework-neutral CSS tokens, themes, primitives, a Tailwind adapter, and agent guidance while each consumer retains its own behavior and layout.
-
-```css
-@import "@openclaw/carapace";
-```
-
-```html
-<button class="oc-action oc-action-primary" type="button">Continue</button>
-```
+Carapace is the design system for the OpenClaw Control UI. It includes WebUI
+themes, typed Solid controls, and compositions for tasks such as choosing an
+agent, reading a conversation, or editing a schedule. Try them with sample
+data in the [Playground](#playground). The host application owns data,
+navigation, permissions, and actions that change a real workspace.
 
 ## Install
 
-Carapace is distributed through immutable GitHub release tags, not npm. Install the current release with Bun:
+This revision replaces the CSS-only package. The package root now exports
+JavaScript. Import CSS explicitly. The old Tailwind adapter, candidate and
+compatibility styles, charts helper, and design skills have been retired.
+Projects using those entry points should keep their existing release pinned
+until they migrate.
 
-```bash
-bun add "git+https://github.com/openclaw/carapace.git#v0.7.1"
+Use the built `.tgz` attached to a specific [GitHub release](https://github.com/openclaw/carapace/releases).
+Choose a release that contains the Solid library. A checkout of a Git tag
+does not contain the generated JavaScript and types. To try this revision
+before a release, build a local archive in the repository root.
+
+```sh
+bun install --frozen-lockfile
+bun run check
+bun pm pack --destination dist
 ```
 
-The package is public, but its `private` manifest field prevents accidental npm publication. Use the [latest release](https://github.com/openclaw/carapace/releases/latest) when updating the pinned tag.
+In a browser project configured for Solid 2 with `@solidjs/web` as its JSX
+import source, install the archive and compatible peers. Replace the archive
+path with the actual local file or its pinned GitHub release URL.
 
-## Quick start
-
-Import the complete contract from your application stylesheet:
-
-```css
-/* app.css */
-@import "@openclaw/carapace";
+```sh
+bun add ./openclaw-carapace-VERSION.tgz solid-js@2.0.5 @solidjs/web@2.0.5 @solidjs/signals@2.0.5
 ```
 
-Bundle the stylesheet with Bun or your existing CSS-aware build tool:
+## Use a component
 
-```bash
-bun build app.css --outdir=dist
+```tsx
+import { render } from "@solidjs/web";
+import { Button } from "@openclaw/carapace/button";
+import { SettingsRow } from "@openclaw/carapace/settings-row";
+import { applyTheme } from "@openclaw/carapace/themes";
+import "@openclaw/carapace/styles.css";
+
+applyTheme(document.documentElement, "claw", "light");
+
+function Settings(props: { edit: () => void }) {
+  return (
+    <SettingsRow
+      title="Display name"
+      description="Shown to people in this workspace."
+      control={<Button onClick={props.edit}>Edit</Button>}
+    />
+  );
+}
+
+export function mount(root: HTMLElement, edit: () => void) {
+  return render(() => <Settings edit={edit} />, root);
+}
 ```
 
-Carapace defaults to its dark theme. Select the light theme on the document element when needed:
+Import the [full library](src/index.ts) or select a module from the
+[package exports](package.json). The components use the browser DOM.
+The full stylesheet sets document defaults. Load it once in a dedicated
+surface. To adopt one part of an existing UI, start with a narrow import.
 
-```html
-<html data-theme="light">
-```
-
-## What Carapace owns
-
-Carapace supplies semantic design tokens, light and dark themes, typography and base styles, and framework-neutral primitives such as sections, cards, actions, pills, and segmented controls. Product-specific routes, state, persistence, content, and layout composition stay in consumer repositories.
-
-Candidate styles are additive and opt-in. They do not enter the complete default import until their selectors and behavior are proven across multiple consumers. Preview-only Lab styles are never package exports.
-
-## Entry points
-
-Use the complete import by default and choose a focused entry point when the consumer needs a narrower contract.
-
-| Need | Entry point |
+| Entry | Contents |
 | --- | --- |
-| Complete stable contract | `@openclaw/carapace` |
-| Tokens and themes | `@openclaw/carapace/tokens.css`, `themes.css` |
-| Typography and base styles | `@openclaw/carapace/typography.css`, `base.css` |
-| Shared primitives | `@openclaw/carapace/components.css` |
-| Tailwind 4 token mapping | `@openclaw/carapace/tailwind.css` |
-| Opt-in candidate surfaces | `@openclaw/carapace/candidate/*.css` |
+| `@openclaw/carapace` | Components, patterns and theme helpers |
+| `@openclaw/carapace/styles.css` | Foundations and all shared WebUI styles |
+| `@openclaw/carapace/foundations.css` | Base styles and theme variables |
+| `@openclaw/carapace/tokens` | JSON catalog with selectors, values, conditions and source locations |
+| `@openclaw/carapace/settings-row.css` | Settings controls and row layout |
+| `@openclaw/carapace/settings-controls.css` | Settings controls for a host that already owns the layout |
 
-See the [package reference](docs/package-reference.md) for every exported entry point, candidate ownership boundaries, semantic radii, and asset policy.
+Hosts provide their own fonts. The Playground loads the WebUI fonts separately.
 
-## Agent guidance
+## Playground
 
-The repository also contains skills for OpenClaw brand, product-interface, marketing-page, and design-audit work. Runtime CSS stays pinned to a release tag; agent guidance follows the default branch so the skills updater can refresh it.
-
-See [Agent skills](docs/agent-skills.md) for installation and routing.
-
-## Preview
-
-The [Carapace reference surface](https://carapace.design/) shows the stable primitives and opt-in application, agent, embedded, and terminal surfaces.
-
-Run it locally:
-
-```bash
+```sh
+bun install --frozen-lockfile
 bun run preview:dev
 ```
 
-## Development
+Open the local URL printed by Vite. **Playground** lets you change state,
+width, palette, and color mode. **Telas** opens connected Sessions, Chat,
+and Labs examples. **Cobertura** links each family to the inventory. The
+catalog uses Portuguese labels and the controls use their WebUI sample text.
+A scenario link encodes the view settings. Edits and drafts are local to
+the example. Review notes stay in that browser.
 
-Carapace requires Bun 1.4.4 or newer. Use the version pinned in `package.json` for normal development.
+The [source and inventory revisions](playground/baseline.json) are distinct.
+The reference tab reports historical measurements. You can select local PNG
+pairs from that run without uploading them. No production screenshots or
+Gateway credentials are required.
 
-```bash
-bun install --frozen-lockfile
-bun run check
+The site build reads fonts, their licenses, icons and one synthetic attachment
+from the pinned OpenClaw commit and checks [their digests](tools/preview-assets.json).
+Set `OPENCLAW_SOURCE_DIR` to a matching local checkout to build the site offline
+after installing dependencies. `bun run preview:build` writes `dist/preview`.
+Open `index.html` directly or serve that directory over HTTP. The embedded
+Workboard example uses a sandboxed frame when the static build is served over
+HTTP. It renders the same component inline during development and when opened
+from disk.
+
+For browser verification, install the browsers once and run the suite.
+
+```sh
+bunx playwright install chromium webkit
+bun run test:browser
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution and compatibility rules.
+The browser command builds a fresh site. `bun run check` runs the repository
+checks, compiles the library, checks the examples against its declarations
+and verifies the contents of the distribution.
 
 ## License
 
-Carapace is available under the [MIT License](LICENSE).
+See [LICENSE](LICENSE), [source notices](licenses), the [brand kit](brand-kit)
+and [Playground asset notes](playground/RIGHTS.md).

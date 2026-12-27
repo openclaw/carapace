@@ -37,7 +37,7 @@ export function ProductScene(props: { s: Scenario }) {
           title="Plugin panel unavailable"
           description="The plugin that owns this tab is not active on the connected gateway, or it did not provide a panel."
         >
-          {location.protocol === "file:" ? (
+          {import.meta.hot || location.protocol === "file:" ? (
             <div class="specimen plugin-tab-embed__frame" data-id="38" data-embedded="">
               <div class="specimen-inner">
                 <BoardExample s={{ ...s, id: 38, state: 0 }} />
