@@ -1,0 +1,576 @@
+[
+  {
+    "id": 1,
+    "label": "Temas e cores",
+    "icon": "palette",
+    "api": "applyTheme",
+    "subtitle": "As mesmas cores de superfície, texto, estado e interação aplicadas aos controles.",
+    "states": [
+      "Paleta",
+      "Tipografia",
+      "Escala",
+      "Movimento",
+      "Importação"
+    ]
+  },
+  {
+    "id": 2,
+    "label": "Botões",
+    "icon": "square",
+    "api": "Button",
+    "subtitle": "Ações de diferentes pesos, com ícones e retorno de uma operação.",
+    "states": [
+      "Normal",
+      "Em andamento",
+      "Desabilitado"
+    ]
+  },
+  {
+    "id": 3,
+    "label": "Botão de ícone",
+    "icon": "circlePlus",
+    "api": "IconButton",
+    "subtitle": "Ações compactas para barras, listas e ferramentas.",
+    "states": [
+      "Normal",
+      "Ativo",
+      "Desabilitado"
+    ]
+  },
+  {
+    "id": 4,
+    "label": "Ícones e marca",
+    "icon": "shapes",
+    "api": "Icon",
+    "subtitle": "Símbolos usados pela Control UI e a marca do OpenClaw.",
+    "states": [
+      "Biblioteca",
+      "Marca"
+    ]
+  },
+  {
+    "id": 5,
+    "label": "Avatar e presença",
+    "icon": "circleUser",
+    "api": "AgentAvatar",
+    "subtitle": "Agentes em uma lista, com imagem ou identificação alternativa.",
+    "states": [
+      "Pessoas",
+      "Grupo",
+      "Sem foto"
+    ]
+  },
+  {
+    "id": 6,
+    "label": "Indicadores",
+    "icon": "radio",
+    "api": "SettingsStatus",
+    "subtitle": "Rótulos, indicadores e seus papéis de cor.",
+    "states": [
+      "Com marcador",
+      "Sem marcador",
+      "Selos"
+    ]
+  },
+  {
+    "id": 7,
+    "label": "Cartões e grupos",
+    "icon": "layers",
+    "api": "SettingsGroup",
+    "subtitle": "Conteúdo relacionado com uma ação ou um controle por linha.",
+    "states": [
+      "Grupo",
+      "Cartão",
+      "Com aviso"
+    ]
+  },
+  {
+    "id": 8,
+    "label": "Título e texto",
+    "icon": "fileText",
+    "api": "SettingsPageHeader",
+    "subtitle": "Hierarquia entre o título da página, a seção, a descrição e o valor.",
+    "states": [
+      "Padrão",
+      "Somente título",
+      "Texto longo"
+    ]
+  },
+  {
+    "id": 9,
+    "label": "Linha de configuração",
+    "icon": "slidersHorizontal",
+    "api": "SettingsRow",
+    "subtitle": "Organiza uma preferência, sua descrição e o controle associado.",
+    "states": [
+      "Padrão",
+      "Empilhada",
+      "Aninhada",
+      "Carregando",
+      "Sem permissão",
+      "Memory Core",
+      "Nostr"
+    ]
+  },
+  {
+    "id": 10,
+    "label": "Interruptor e escolha",
+    "icon": "switchCamera",
+    "api": "Switch",
+    "subtitle": "Alterna preferências e permite escolher uma única opção.",
+    "states": [
+      "Padrão",
+      "Salvando",
+      "Desabilitado",
+      "Escolha única"
+    ]
+  },
+  {
+    "id": 11,
+    "label": "Campos e validação",
+    "icon": "pencilLine",
+    "api": "Field",
+    "subtitle": "Campos com rótulos, orientações e mensagens de validação.",
+    "states": [
+      "Padrão",
+      "Inválido",
+      "Somente leitura"
+    ]
+  },
+  {
+    "id": 12,
+    "label": "Campo sensível",
+    "icon": "eyeOff",
+    "api": "SettingsSecretInput",
+    "subtitle": "Exibe e oculta um valor fictício sem persistir conteúdo.",
+    "states": [
+      "Mascarado",
+      "Visível",
+      "Vazio"
+    ]
+  },
+  {
+    "id": 13,
+    "label": "Seletor com busca",
+    "icon": "chevronsUpDown",
+    "api": "Picker",
+    "subtitle": "Digite o início do nome de uma fonte para ir até ela. Use as setas e Enter para selecionar.",
+    "states": [
+      "Busca",
+      "Sem itens",
+      "Desabilitado"
+    ]
+  },
+  {
+    "id": 14,
+    "label": "Busca e filtros",
+    "icon": "search",
+    "api": "SessionSearch",
+    "subtitle": "Busca por sessão, filtros de agente e estados sem resultados.",
+    "states": [
+      "Resultados",
+      "Sem resultados",
+      "Filtro ativo"
+    ]
+  },
+  {
+    "id": 15,
+    "label": "Abas e segmentos",
+    "icon": "panelsTopLeft",
+    "api": "Tabs",
+    "subtitle": "Troca entre painéis por clique, toque e navegação manual pelo teclado.",
+    "states": [
+      "Abas",
+      "Segmentos",
+      "Com bloqueio"
+    ]
+  },
+  {
+    "id": 16,
+    "label": "Carregamento",
+    "icon": "loaderCircle",
+    "api": "PanelLoadingSkeleton",
+    "subtitle": "Reserva o espaço do conteúdo durante uma leitura ou mostra o avanço.",
+    "states": [
+      "Lista",
+      "Painel",
+      "Progresso"
+    ]
+  },
+  {
+    "id": 17,
+    "label": "Estado vazio",
+    "icon": "inbox",
+    "api": "PanelEmptyState",
+    "subtitle": "Explica o que falta e oferece a próxima ação útil.",
+    "states": [
+      "Primeiro uso",
+      "Sem resultados",
+      "Sem ação"
+    ]
+  },
+  {
+    "id": 18,
+    "label": "Erro e recuperação",
+    "icon": "alertTriangle",
+    "api": "InlineAlert",
+    "subtitle": "Mostra o que falhou e permite repetir a operação com os dados preservados.",
+    "states": [
+      "Erro",
+      "Aviso",
+      "Informação",
+      "Sucesso"
+    ]
+  },
+  {
+    "id": 19,
+    "label": "Menu de ações",
+    "icon": "moreHorizontal",
+    "api": "Menu",
+    "subtitle": "Ações de uma sessão, com atalhos de teclado e submenus.",
+    "states": [
+      "Padrão",
+      "Junto à borda",
+      "Item bloqueado"
+    ]
+  },
+  {
+    "id": 20,
+    "label": "Tooltip e ajuda",
+    "icon": "circleQuestionMark",
+    "api": "Tooltip",
+    "subtitle": "Informação contextual acessível pelo ponteiro ou pelo teclado.",
+    "states": [
+      "Ao passar",
+      "Acesso por foco",
+      "Ajuda"
+    ]
+  },
+  {
+    "id": 21,
+    "label": "Diálogo e folha",
+    "icon": "panelBottomOpen",
+    "api": "Dialog",
+    "subtitle": "Confirma uma escolha, contém o foco e permite cancelamento.",
+    "states": [
+      "Diálogo",
+      "Folha móvel",
+      "Texto longo"
+    ]
+  },
+  {
+    "id": 22,
+    "label": "Navegação lateral",
+    "icon": "panelLeft",
+    "api": "NavList",
+    "subtitle": "Destinos agrupados, item atual e navegação compacta.",
+    "states": [
+      "Expandida",
+      "Compacta",
+      "Com contagem"
+    ]
+  },
+  {
+    "id": 23,
+    "label": "Paleta de comandos",
+    "icon": "squareTerminal",
+    "api": "CommandList",
+    "subtitle": "Encontre uma ação, navegue com as setas e execute com Enter.",
+    "states": [
+      "Lista",
+      "Em diálogo",
+      "Sem resultados"
+    ]
+  },
+  {
+    "id": 24,
+    "label": "Barras e painéis",
+    "icon": "panelRightOpen",
+    "api": "HubHeader",
+    "subtitle": "Abas e ações da página de sessões em diferentes larguras.",
+    "states": [
+      "Barra",
+      "Painel aberto",
+      "Título longo"
+    ]
+  },
+  {
+    "id": 25,
+    "label": "Lista e paginação",
+    "icon": "layoutGrid",
+    "api": "DataList",
+    "subtitle": "Sessões ordenadas por uso, com seleção, detalhes e paginação.",
+    "states": [
+      "Registros",
+      "Sem dados",
+      "Detalhe aberto"
+    ]
+  },
+  {
+    "id": 26,
+    "label": "Data e período",
+    "icon": "calendarClock",
+    "api": "DateRange",
+    "subtitle": "Períodos predefinidos e datas personalizadas. No celular, abra os filtros.",
+    "states": [
+      "Período",
+      "Ordem inválida",
+      "Incompleto"
+    ]
+  },
+  {
+    "id": 27,
+    "label": "Gráficos e uso",
+    "icon": "barChart",
+    "api": "UsageBars",
+    "subtitle": "Valores em escala comum, leitura por foco e capacidade restante.",
+    "states": [
+      "Uso diário",
+      "Sem uso",
+      "Limite próximo"
+    ]
+  },
+  {
+    "id": 28,
+    "label": "Seletor de agentes",
+    "icon": "users",
+    "api": "AgentPicker",
+    "subtitle": "Seleção do agente em Sessões. No celular, a escolha fica nos filtros.",
+    "states": [
+      "Padrão",
+      "Opção bloqueada",
+      "Sem agentes"
+    ]
+  },
+  {
+    "id": 29,
+    "label": "Seletor de modelos",
+    "icon": "cpu",
+    "api": "ModelPicker",
+    "subtitle": "Catálogo com busca, grupos de provedores e disponibilidade.",
+    "states": [
+      "Catálogo",
+      "Indisponível",
+      "Sem modelos"
+    ]
+  },
+  {
+    "id": 30,
+    "label": "Sessões e grupos",
+    "icon": "sessions",
+    "api": "SessionList",
+    "subtitle": "Linhas de conversa com tempo, estado e ações contextuais.",
+    "states": [
+      "Lista",
+      "Compacta",
+      "Vazia",
+      "Texto longo"
+    ]
+  },
+  {
+    "id": 31,
+    "label": "Compositor",
+    "icon": "send",
+    "api": "Composer",
+    "subtitle": "Uma mensagem local com sugestões, arquivo de exemplo e envio simulado.",
+    "states": [
+      "Mensagem",
+      "Sugestões",
+      "Com arquivo",
+      "Indisponível"
+    ]
+  },
+  {
+    "id": 32,
+    "label": "Mensagens",
+    "icon": "messageCircle",
+    "api": "Transcript",
+    "subtitle": "Conversa entre usuário e agente, com resposta, código e escrita gradual.",
+    "states": [
+      "Conversa",
+      "Com código",
+      "Em andamento"
+    ]
+  },
+  {
+    "id": 33,
+    "label": "Ferramentas",
+    "icon": "wrench",
+    "api": "ToolRun",
+    "subtitle": "Resumo de uma operação com detalhes, andamento e nova tentativa.",
+    "states": [
+      "Concluída",
+      "Em andamento",
+      "Falha"
+    ]
+  },
+  {
+    "id": 34,
+    "label": "Aprovações",
+    "icon": "shieldCheck",
+    "api": "Decision",
+    "subtitle": "Mostra escopo e consequências de uma decisão simulada.",
+    "states": [
+      "Aguardando",
+      "Expirada",
+      "Pergunta"
+    ]
+  },
+  {
+    "id": 35,
+    "label": "Anexos e prévia",
+    "icon": "paperclip",
+    "api": "Attachment",
+    "subtitle": "Arquivo local de demonstração com tamanho, detalhes e alternativa.",
+    "states": [
+      "Imagem",
+      "Documento",
+      "Falha"
+    ]
+  },
+  {
+    "id": 36,
+    "label": "Primeiro acesso",
+    "icon": "plug",
+    "api": "Connection",
+    "subtitle": "Primeiro uso e conexão simulados, sem configurar o Gateway.",
+    "states": [
+      "Início",
+      "Conectado",
+      "Sem conexão"
+    ]
+  },
+  {
+    "id": 37,
+    "label": "Catálogo de plugins",
+    "icon": "puzzle",
+    "api": "CatalogList",
+    "subtitle": "Plugins instalados, busca, status e acesso a ajustes.",
+    "states": [
+      "Catálogo",
+      "186 itens",
+      "Vazio",
+      "Falha"
+    ]
+  },
+  {
+    "id": 38,
+    "label": "Quadro de trabalho",
+    "icon": "kanban",
+    "api": "Workboard",
+    "subtitle": "Cartões com responsáveis e mudança de etapa por teclado ou toque.",
+    "states": [
+      "Quadro",
+      "Sem tarefas",
+      "Restrito"
+    ]
+  },
+  {
+    "id": 39,
+    "label": "Atividade e logs",
+    "icon": "activity",
+    "api": "LogViewer",
+    "subtitle": "Eventos sintéticos com nível, horário e detalhes pesquisáveis.",
+    "states": [
+      "Eventos",
+      "Erros",
+      "Vazio"
+    ]
+  },
+  {
+    "id": 40,
+    "label": "Automações",
+    "icon": "clock",
+    "api": "Schedule",
+    "subtitle": "Uma frequência legível com horário, edição e pausa local.",
+    "states": [
+      "Ativa",
+      "Pausada",
+      "Falha"
+    ]
+  },
+  {
+    "id": 41,
+    "label": "Aplicativo incorporado",
+    "icon": "box",
+    "api": "EmbedPanel",
+    "subtitle": "Painel de extensão com conteúdo local, carregamento e indisponibilidade.",
+    "states": [
+      "Pronto",
+      "Carregando",
+      "Indisponível"
+    ]
+  },
+  {
+    "id": 42,
+    "label": "Preferências",
+    "icon": "settings",
+    "api": "Preferences",
+    "subtitle": "Preferências de Labs, gravação simulada e recuperação após uma recusa.",
+    "states": [
+      "Normal",
+      "Salvando",
+      "Alteração recusada"
+    ]
+  },
+  {
+    "id": 43,
+    "label": "Projetos e árvores",
+    "icon": "gitBranch",
+    "api": "ProjectList",
+    "subtitle": "Localização, projeto, ramificação e estado de cada área de trabalho.",
+    "states": [
+      "Projetos",
+      "Árvores",
+      "Sem projetos"
+    ]
+  },
+  {
+    "id": 44,
+    "label": "Canais",
+    "icon": "messageSquare",
+    "api": "ChannelAccount",
+    "subtitle": "Canais em uso, estado da conta e novas integrações.",
+    "states": [
+      "Conectado",
+      "Desconectado",
+      "Restrito"
+    ]
+  },
+  {
+    "id": 45,
+    "label": "Ferramentas especiais",
+    "icon": "terminal",
+    "api": "ToolPanel",
+    "subtitle": "Skill workshop com revisão de rascunhos, histórico e busca de skills.",
+    "states": [
+      "Ativo",
+      "Aguardando",
+      "Falha"
+    ]
+  },
+  {
+    "id": 46,
+    "label": "Infraestrutura",
+    "icon": "server",
+    "api": "HostStatus",
+    "subtitle": "Estado da conexão na WebUI. Use somente valores de exemplo.",
+    "states": [
+      "Conectado",
+      "Desconectado",
+      "Reconectando"
+    ]
+  },
+  {
+    "id": 47,
+    "label": "Composição de tela",
+    "icon": "layoutDashboard",
+    "api": "PageComposition",
+    "subtitle": "Página de uso com período, gráficos e sessões ligados aos mesmos dados de exemplo.",
+    "states": [
+      "Visão geral",
+      "Lista",
+      "Sem dados"
+    ]
+  }
+]
