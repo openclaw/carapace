@@ -1,0 +1,195 @@
+.screen-lab {
+  grid-column: 1/-1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.screen-bar,
+.screen-lab-controls,
+.screen-tabs,
+.screen-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.screen-bar {
+  background: var(--page);
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+  padding: 10px 22px;
+  gap: 16px;
+  flex: none;
+}
+.screen-tabs {
+  gap: 3px;
+}
+.screen-tabs button,
+.screen-picker {
+  padding: 0 12px;
+  height: 34px;
+  color: var(--muted);
+  font-weight: 520;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.screen-tabs button:hover,
+.screen-tabs button[aria-current="page"],
+.screen-picker:hover {
+  background: var(--hover);
+  color: var(--title);
+}
+.screen-tabs button[aria-current="page"] {
+  font-weight: 630;
+}
+.screen-label {
+  font-size: 13px;
+  color: var(--faint);
+  white-space: nowrap;
+  margin-right: 10px;
+}
+.screen-picker {
+  position: relative;
+  flex: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.screen-picker select {
+  appearance: none;
+  font-weight: 540;
+  background: transparent;
+  height: 100%;
+  min-width: 0;
+  padding: 0 24px 0 30px;
+  font-size: 13px;
+  max-width: 100%;
+  border-radius: inherit;
+  text-overflow: ellipsis;
+}
+.screen-picker select option {
+  background: var(--page);
+}
+.screen-picker svg {
+  position: absolute;
+  pointer-events: none;
+  left: 9px;
+  width: 15px;
+}
+.screen-picker svg:last-child {
+  left: auto;
+  right: 7px;
+  width: 12px;
+}
+.screen-cases {
+  border: 1px solid var(--edge);
+  box-shadow: var(--elev);
+}
+.screen-cases select {
+  padding-inline-start: 11px;
+}
+.screen-stage {
+  display: grid;
+  place-items: center;
+  background: var(--stage);
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  grid-template: 100% / 100%;
+}
+.screen-display {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.screen-stage.fixed-size .screen-display {
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev);
+}
+.screen-display iframe {
+  display: block;
+  border: none;
+  transform-origin: 0 0;
+  background: var(--stage);
+  max-width: none;
+  max-height: none;
+}
+@media (max-width: 990px) {
+  .screen-label {
+    display: none;
+  }
+  .screen-bar {
+    padding-inline: 12px;
+  }
+  .screen-tabs button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 790px) {
+  .screen-tabs button svg {
+    display: none;
+  }
+  .screen-bar {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .screen-lab-controls {
+    gap: 3px;
+  }
+}
+@media (max-width: 690px) {
+  .screen-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 5px;
+    gap: 4px;
+  }
+  .screen-tabs button {
+    flex: 1;
+  }
+  .screen-tabs button svg {
+    display: block;
+    width: 15px;
+  }
+  .screen-tabs button,
+  .screen-lab-controls .tool,
+  .screen-picker {
+    height: 32px;
+    font-size: 13px;
+  }
+  .screen-lab-controls .tool {
+    width: 32px;
+    min-width: 30px;
+    padding: 0;
+    display: inline-flex;
+    justify-content: center;
+  }
+  .screen-cases {
+    flex: 1;
+    min-width: 0;
+  }
+  .screen-cases select {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .screen-tabs button {
+    padding-inline: 5px;
+  }
+  .screen-picker svg:first-child {
+    display: none;
+  }
+  .screen-picker select {
+    padding-left: 7px;
+  }
+  .screen-lab-controls {
+    gap: 1px;
+  }
+}
+.screen-lab[hidden] {
+  display: none;
+}
