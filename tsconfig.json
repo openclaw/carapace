@@ -11,8 +11,9 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "noEmit": true,
     "isolatedModules": true
   },
-  "include": ["src", "playground"]
+  "include": ["src"]
 }
