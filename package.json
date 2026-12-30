@@ -17,7 +17,11 @@
     "styles",
     "js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "licenses",
+    "dist/settings-row",
+    "src/styles/settings-controls.css",
+    "src/styles/settings-row.css"
   ],
   "exports": {
     ".": "./styles/styles.css",
@@ -37,10 +41,16 @@
     "./tailwind.css": "./styles/tailwind.css",
     "./compat/clawhub.css": "./styles/compat/clawhub.css",
     "./package.json": "./package.json",
-    "./charts.js": "./js/charts.js"
+    "./charts.js": "./js/charts.js",
+    "./settings-row": {
+      "types": "./dist/settings-row/types/settings-row.d.ts",
+      "default": "./dist/settings-row/index.js"
+    },
+    "./settings-controls.css": "./src/styles/settings-controls.css",
+    "./settings-row.css": "./src/styles/settings-row.css"
   },
   "scripts": {
-    "check": "bun run test && bun run contract:check && bun run skills:check && bun run pack:check",
+    "check": "bun run test && bun run contract:check && bun run skills:check && bun run build:settings-row && bun run pack:check",
     "preview:build": "vite build --config preview/vite.config.ts",
     "preview:dev": "vite --config preview/vite.config.ts --host 127.0.0.1 --port 4173",
     "terminal-ui:capture": "node scripts/capture-terminal-ui.mjs",
@@ -49,7 +59,8 @@
     "contract:check": "bun scripts/check-contract.ts",
     "skills:check": "bun scripts/validate-skills.ts",
     "pack:check": "bun scripts/check-package.ts",
-    "release:check": "bun scripts/check-release-version.ts"
+    "release:check": "bun scripts/check-release-version.ts",
+    "build:settings-row": "node tools/build-settings-row.mjs && tsc -p tsconfig.settings-row.json"
   },
   "devDependencies": {
     "@openclaw/libterminal": "0.5.1",
