@@ -9,6 +9,7 @@ test("filters GNU and musl Rolldown bindings by the host libc", async () => {
 
   expect(bindings).toHaveLength(6);
   for (const [name, entry] of bindings) {
+    expect(entry[2].cpu, name).toBe(name.split("-").at(-2));
     expect(entry[2].libc).toBe(name.endsWith("-musl") ? "musl" : "glibc");
   }
 });
